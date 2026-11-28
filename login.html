@@ -146,41 +146,222 @@
           </button>
         </div>
 
-        <div class="input-box">
-          <label>Nome completo</label>
-          <div class="input">
-            <i class="fa-regular fa-user"></i>
-            <input type="text" id="nomeCadastro" placeholder="Seu nome completo" autocomplete="name" />
-          </div>
-        </div>
+        <div id="formularioCadastro" hidden>
+          <!-- DADOS PESSOAIS -->
+          <div class="grupo-cadastro">
+            <h3><i class="fa-solid fa-user"></i> Dados pessoais</h3>
 
-        <div class="input-box">
-          <label>E-mail</label>
-          <div class="input">
-            <i class="fa-regular fa-envelope"></i>
-            <input type="email" id="emailCadastro" placeholder="seuemail@exemplo.com" autocomplete="email" />
-          </div>
-        </div>
+            <div class="input-box">
+              <label for="nomeCadastro">Nome completo *</label>
+              <div class="input">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="nomeCadastro"
+                  placeholder="Seu nome completo" autocomplete="name" />
+              </div>
+            </div>
 
-        <div class="input-box">
-          <label>Senha</label>
-          <div class="input">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" id="senhaCadastro" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" />
-            <button type="button" class="toggle-senha" data-alvo="senhaCadastro" aria-label="Mostrar senha">
-              <i class="fa-regular fa-eye"></i>
-            </button>
-          </div>
-        </div>
+            <!-- CPF: somente aluno nesta primeira versão -->
+            <div class="input-box" id="campoCpf">
+              <label for="cpfCadastro">CPF *</label>
+              <div class="input">
+                <i class="fa-solid fa-id-card"></i>
+                <input type="text" id="cpfCadastro"
+                  placeholder="000.000.000-00"
+                  maxlength="14" inputmode="numeric" />
+              </div>
+            </div>
 
-        <div class="input-box">
-          <label>Confirmar senha</label>
-          <div class="input">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" id="confirmarCadastro" placeholder="Repita a senha" autocomplete="new-password" />
-            <button type="button" class="toggle-senha" data-alvo="confirmarCadastro" aria-label="Mostrar senha">
-              <i class="fa-regular fa-eye"></i>
-            </button>
+            <div class="input-box">
+              <label for="telefoneCadastro">Telefone *</label>
+              <div class="input">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" id="telefoneCadastro"
+                  placeholder="(00) 00000-0000"
+                  maxlength="15" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="emailCadastro">E-mail *</label>
+              <div class="input">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="emailCadastro"
+                  placeholder="seuemail@exemplo.com"
+                  autocomplete="email" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ENDEREÇO: ALUNO E PROFESSOR -->
+          <div class="grupo-cadastro">
+            <h3><i class="fa-solid fa-location-dot"></i> Endereço</h3>
+
+            <div class="input-box">
+              <label for="cepCadastro">CEP *</label>
+              <div class="input">
+                <i class="fa-solid fa-map-pin"></i>
+                <input type="text" id="cepCadastro"
+                  placeholder="00000-000"
+                  maxlength="9" inputmode="numeric"
+                  autocomplete="postal-code" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="estadoCadastro">Estado (UF) *</label>
+              <div class="input">
+                <i class="fa-solid fa-map"></i>
+                <input type="text" id="estadoCadastro"
+                  placeholder="Ex.: SP" maxlength="2"
+                  autocomplete="address-level1" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="cidadeCadastro">Cidade *</label>
+              <div class="input">
+                <i class="fa-solid fa-city"></i>
+                <input type="text" id="cidadeCadastro"
+                  placeholder="Sua cidade"
+                  autocomplete="address-level2" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="bairroCadastro">Bairro *</label>
+              <div class="input">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <input type="text" id="bairroCadastro"
+                  placeholder="Seu bairro" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="ruaCadastro">Rua / Logradouro *</label>
+              <div class="input">
+                <i class="fa-solid fa-road"></i>
+                <input type="text" id="ruaCadastro"
+                  placeholder="Nome da rua"
+                  autocomplete="street-address" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="numeroCadastro">Número *</label>
+              <div class="input">
+                <i class="fa-solid fa-hashtag"></i>
+                <input type="text" id="numeroCadastro"
+                  placeholder="Número da residência" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="complementoCadastro">Complemento</label>
+              <div class="input">
+                <i class="fa-solid fa-building"></i>
+                <input type="text" id="complementoCadastro"
+                  placeholder="Apartamento, bloco, etc. (opcional)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- DADOS PROFISSIONAIS: SOMENTE PROFESSOR -->
+          <div class="grupo-cadastro" id="dadosProfissionais" hidden>
+            <h3><i class="fa-solid fa-user-tie"></i> Dados profissionais</h3>
+
+            <div class="input-box">
+              <label for="formacaoCadastro">Formação acadêmica *</label>
+              <div class="input">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <input type="text" id="formacaoCadastro"
+                  placeholder="Ex.: Enfermagem" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="titulacaoCadastro">Titulação</label>
+              <div class="input">
+                <i class="fa-solid fa-award"></i>
+                <select id="titulacaoCadastro">
+                  <option value="">Selecione sua titulação</option>
+                  <option value="Graduado">Graduado(a)</option>
+                  <option value="Especialista">Especialista</option>
+                  <option value="Mestre">Mestre(a)</option>
+                  <option value="Doutor">Doutor(a)</option>
+                  <option value="Pós-doutor">Pós-doutor(a)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="conselhoCadastro">Conselho profissional</label>
+              <div class="input">
+                <i class="fa-solid fa-stethoscope"></i>
+                <input type="text" id="conselhoCadastro"
+                  placeholder="Ex.: COREN, CRM, CREFITO" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="registroCadastro">Número de registro</label>
+              <div class="input">
+                <i class="fa-solid fa-id-badge"></i>
+                <input type="text" id="registroCadastro"
+                  placeholder="Número do registro profissional" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="ufRegistroCadastro">UF do registro</label>
+              <div class="input">
+                <i class="fa-solid fa-map"></i>
+                <input type="text" id="ufRegistroCadastro"
+                  placeholder="Ex.: SP" maxlength="2" />
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="curriculoCadastro">Apresentação profissional</label>
+              <div class="input">
+                <i class="fa-solid fa-file-lines"></i>
+                <textarea id="curriculoCadastro"
+                  placeholder="Conte um pouco sobre sua formação e experiência..."
+                  rows="4"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- DADOS DE ACESSO -->
+          <div class="grupo-cadastro">
+            <h3><i class="fa-solid fa-lock"></i> Dados de acesso</h3>
+
+            <div class="input-box">
+              <label for="senhaCadastro">Senha *</label>
+              <div class="input">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="senhaCadastro"
+                  placeholder="Mínimo de 6 caracteres"
+                  autocomplete="new-password" />
+                <button type="button" class="toggle-senha"
+                  data-alvo="senhaCadastro" aria-label="Mostrar senha">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="confirmarCadastro">Confirmar senha *</label>
+              <div class="input">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="confirmarCadastro"
+                  placeholder="Repita a senha"
+                  autocomplete="new-password" />
+                <button type="button" class="toggle-senha"
+                  data-alvo="confirmarCadastro" aria-label="Mostrar senha">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -319,6 +500,129 @@
       const erroCadastro = document.getElementById("erroCadastro");
       let tipoCadastro = null;
 
+      // Campos adicionais do cadastro
+      const cpfCadastro = document.getElementById("cpfCadastro");
+      const telefoneCadastro = document.getElementById("telefoneCadastro");
+      const cepCadastro = document.getElementById("cepCadastro");
+
+      const estadoCadastro = document.getElementById("estadoCadastro");
+      const cidadeCadastro = document.getElementById("cidadeCadastro");
+      const bairroCadastro = document.getElementById("bairroCadastro");
+      const ruaCadastro = document.getElementById("ruaCadastro");
+
+      let ultimoCepConsultado = "";
+
+      // ===== MÁSCARAS DOS CAMPOS =====
+
+      // CPF: 000.000.000-00
+      cpfCadastro.addEventListener("input", () => {
+        let valor = cpfCadastro.value.replace(/\D/g, "").slice(0, 11);
+
+        valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+        valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+        valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+        cpfCadastro.value = valor;
+      });
+
+      // Telefone: (00) 00000-0000
+      telefoneCadastro.addEventListener("input", () => {
+        let valor = telefoneCadastro.value.replace(/\D/g, "").slice(0, 11);
+
+        if (valor.length > 10) {
+          valor = valor.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
+        } else if (valor.length > 6) {
+          valor = valor.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3");
+        } else if (valor.length > 2) {
+          valor = valor.replace(/^(\d{2})(\d+)/, "($1) $2");
+        } else if (valor.length > 0) {
+          valor = valor.replace(/^(\d+)/, "($1");
+        }
+
+        telefoneCadastro.value = valor;
+      });
+
+      // CEP: 00000-000
+      cepCadastro.addEventListener("input", () => {
+        let valor = cepCadastro.value.replace(/\D/g, "").slice(0, 8);
+
+        if (valor.length > 5) {
+          valor = valor.replace(/^(\d{5})(\d+)/, "$1-$2");
+        }
+
+        cepCadastro.value = valor;
+
+        if (valor.replace(/\D/g, "").length !== 8) {
+          ultimoCepConsultado = "";
+        }
+
+        if (valor.replace(/\D/g, "").length === 8) {
+          consultarCEP();
+        }
+      });
+
+      // ===== CONSULTA AUTOMÁTICA DE CEP =====
+
+      async function consultarCEP() {
+        const cep = cepCadastro.value.replace(/\D/g, "");
+
+        if (cep.length !== 8) return;
+
+        // Evita consultar repetidamente o mesmo CEP
+        if (ultimoCepConsultado === cep) return;
+
+        ultimoCepConsultado = cep;
+
+        try {
+          cepCadastro.disabled = true;
+
+          const resposta = await fetch(
+            `https://viacep.com.br/ws/${cep}/json/`
+          );
+
+          if (!resposta.ok) {
+            throw new Error("Não foi possível consultar o CEP.");
+          }
+
+          const dados = await resposta.json();
+
+          if (dados.erro) {
+            throw new Error("CEP não encontrado.");
+          }
+
+          // Preenche automaticamente o endereço
+          estadoCadastro.value = dados.uf || "";
+          cidadeCadastro.value = dados.localidade || "";
+          bairroCadastro.value = dados.bairro || "";
+          ruaCadastro.value = dados.logradouro || "";
+
+          // Limpa mensagens anteriores relacionadas ao CEP
+          if (
+            erroCadastro.textContent === "CEP não encontrado." ||
+            erroCadastro.textContent === "Não foi possível consultar o CEP."
+          ) {
+            erroCadastro.textContent = "";
+          }
+
+        } catch (erro) {
+          console.error("Erro ao consultar CEP:", erro);
+
+          erroCadastro.textContent = erro.message;
+
+          ultimoCepConsultado = "";
+
+          estadoCadastro.value = "";
+          cidadeCadastro.value = "";
+          bairroCadastro.value = "";
+          ruaCadastro.value = "";
+
+        } finally {
+          cepCadastro.disabled = false;
+        }
+      }
+
+      cepCadastro.addEventListener("blur", consultarCEP);
+
       function gerarFoto(nome) {
         if (typeof window.HSAvatar === "function") return window.HSAvatar(nome);
         const iniciais = String(nome || "U")
@@ -353,9 +657,19 @@
 
       function selecionarTipoCadastro(tipo) {
         tipoCadastro = tipo;
-        opcoesCadastro.forEach((o) =>
-          o.classList.toggle("selecionada", o.dataset.tipo === tipo),
-        );
+
+        opcoesCadastro.forEach((o) => {
+          o.classList.toggle("selecionada", o.dataset.tipo === tipo);
+        });
+
+        // Exibe o formulário somente após selecionar um perfil
+        document.getElementById("formularioCadastro").hidden = false;
+
+        // Campos específicos
+        document.getElementById("campoCpf").hidden = tipo !== "aluno";
+
+        document.getElementById("dadosProfissionais").hidden =
+          tipo !== "professor";
       }
 
       opcoesCadastro.forEach((opcao) => {
@@ -377,6 +691,53 @@
 
         if (!nome) {
           erroCadastro.textContent = "Informe seu nome completo.";
+          return;
+        }
+
+        if (
+          tipoCadastro === "professor" &&
+          !document.getElementById("formacaoCadastro").value.trim()
+        ) {
+          erroCadastro.textContent = "Informe sua formação acadêmica.";
+          document.getElementById("formacaoCadastro").focus();
+          return;
+        }
+
+        // Validação do telefone
+        const telefone = telefoneCadastro.value.replace(/\D/g, "");
+
+        if (telefone.length !== 11) {
+          erroCadastro.textContent = "Informe um telefone válido com DDD.";
+          telefoneCadastro.focus();
+          return;
+        }
+
+        // Validação do CPF (somente aluno)
+        const cpf = cpfCadastro.value.replace(/\D/g, "");
+
+        if (tipoCadastro === "aluno" && cpf.length !== 11) {
+          erroCadastro.textContent = "Informe um CPF válido.";
+          cpfCadastro.focus();
+          return;
+        }
+
+        // Validação do endereço
+        const cep = cepCadastro.value.replace(/\D/g, "");
+
+        if (cep.length !== 8) {
+          erroCadastro.textContent = "Informe um CEP válido.";
+          cepCadastro.focus();
+          return;
+        }
+
+        if (
+          !estadoCadastro.value.trim() ||
+          !cidadeCadastro.value.trim() ||
+          !bairroCadastro.value.trim() ||
+          !ruaCadastro.value.trim() ||
+          !document.getElementById("numeroCadastro").value.trim()
+        ) {
+          erroCadastro.textContent = "Preencha todos os campos obrigatórios do endereço.";
           return;
         }
 
@@ -407,7 +768,45 @@
           await API.post(rotaCadastro, {
             nome,
             email,
-            senha
+            senha,
+
+            // Dados pessoais
+            cpf: tipoCadastro === "aluno" ? cpf : null,
+            telefone,
+
+            // Endereço
+            cep,
+            estado: estadoCadastro.value.trim(),
+            cidade: cidadeCadastro.value.trim(),
+            bairro: bairroCadastro.value.trim(),
+            rua: ruaCadastro.value.trim(),
+            numero: document.getElementById("numeroCadastro").value.trim(),
+            complemento: document.getElementById("complementoCadastro").value.trim(),
+
+            // Dados profissionais do professor
+            formacao_academica: tipoCadastro === "professor"
+              ? document.getElementById("formacaoCadastro").value.trim()
+              : null,
+
+            titulacao: tipoCadastro === "professor"
+              ? document.getElementById("titulacaoCadastro").value
+              : null,
+
+            conselho_profissional: tipoCadastro === "professor"
+              ? document.getElementById("conselhoCadastro").value.trim()
+              : null,
+
+            numero_registro: tipoCadastro === "professor"
+              ? document.getElementById("registroCadastro").value.trim()
+              : null,
+
+            uf_registro: tipoCadastro === "professor"
+              ? document.getElementById("ufRegistroCadastro").value.trim().toUpperCase()
+              : null,
+
+            curriculo: tipoCadastro === "professor"
+              ? document.getElementById("curriculoCadastro").value.trim()
+              : null
           });
 
           // 2. Voltar para a tela de login após criar a conta.

@@ -25,7 +25,26 @@ router.get("/status", async (req, res) => {
 // Função compartilhada pelos cadastros
 async function cadastrarUsuario(req, res, tipo) {
     try {
-        const { nome, email, senha } = req.body;
+        const {
+            nome,
+            email,
+            senha,
+            cpf,
+            telefone,
+            cep,
+            estado,
+            cidade,
+            bairro,
+            rua,
+            numero,
+            complemento,
+            formacao_academica,
+            titulacao,
+            conselho_profissional,
+            numero_registro,
+            uf_registro,
+            curriculo
+        } = req.body;
 
         if (
             typeof nome !== "string" ||
@@ -54,6 +73,61 @@ async function cadastrarUsuario(req, res, tipo) {
 
         const tabela = tipo === "aluno" ? "aluno" : "professor";
 
+        const limparNumero = (valor) =>
+            String(valor || "").replace(/\D/g, "");
+
+        const dadosComuns = {
+            telefone: limparNumero(telefone),
+            cep: limparNumero(cep),
+            estado: String(estado || "").trim().toUpperCase(),
+            cidade: String(cidade || "").trim(),
+            bairro: String(bairro || "").trim(),
+            rua: String(rua || "").trim(),
+            numero: String(numero || "").trim(),
+            complemento: String(complemento || "").trim()
+        };
+
+        if (tipo === "aluno") {
+            const cpfLimpo = limparNumero(cpf);
+
+            if (cpfLimpo.length !== 11) {
+                return res.status(400).json({
+                    erro: "Informe um CPF válido."
+                });
+            }
+
+            const [cpfExistente] = await banco.execute(
+                "SELECT cpf FROM aluno WHERE cpf = ?",
+                [cpfLimpo]
+            );
+
+            if (cpfExistente.length > 0) {
+                return res.status(409).json({
+                    erro: "Este CPF já está cadastrado."
+                });
+            }
+
+            dadosComuns.cpf = cpfLimpo;
+        } else {
+            dadosComuns.formacao_academica =
+                String(formacao_academica || "").trim();
+
+            dadosComuns.titulacao =
+                String(titulacao || "").trim();
+
+            dadosComuns.conselho_profissional =
+                String(conselho_profissional || "").trim();
+
+            dadosComuns.numero_registro =
+                String(numero_registro || "").trim();
+
+            dadosComuns.uf_registro =
+                String(uf_registro || "").trim().toUpperCase();
+
+            dadosComuns.curriculo =
+                String(curriculo || "").trim();
+        }
+
         const [existentes] = await banco.execute(
             `SELECT email FROM ${tabela} WHERE email = ?`,
             [emailLimpo]
@@ -67,10 +141,26 @@ async function cadastrarUsuario(req, res, tipo) {
 
         const senhaHash = await bcrypt.hash(senha, 12);
 
+        const colunas = [
+            "nome",
+            "email",
+            "senha_hash",
+            ...Object.keys(dadosComuns)
+        ];
+
+        const valores = [
+            nomeLimpo,
+            emailLimpo,
+            senhaHash,
+            ...Object.values(dadosComuns)
+        ];
+
+        const placeholders = colunas.map(() => "?").join(", ");
+
         const [resultado] = await banco.execute(
-            `INSERT INTO ${tabela} (nome, email, senha_hash)
-             VALUES (?, ?, ?)`,
-            [nomeLimpo, emailLimpo, senhaHash]
+            `INSERT INTO ${tabela} (${colunas.join(", ")})
+            VALUES (${placeholders})`,
+            valores
         );
 
         return res.status(201).json({

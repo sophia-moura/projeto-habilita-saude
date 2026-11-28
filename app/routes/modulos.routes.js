@@ -51,6 +51,18 @@ router.post("/cursos/:id/modulos", exigirProfessor, async (req, res) => {
             });
         }
 
+        const [modulosExistentes] = await banco.execute(`
+            SELECT COUNT(*) AS total
+            FROM modulo
+            WHERE id_curso = ?
+        `, [idCurso]);
+
+        if (Number(modulosExistentes[0].total) >= 10) {
+            return res.status(400).json({
+                erro: "Este curso já atingiu o limite máximo de 10 módulos."
+            });
+        }
+
         let ordemFinal = ordem;
 
         if (ordemFinal == null) {

@@ -91,6 +91,7 @@ router.post(
                     c.carga_horaria,
                     c.nivel,
                     al.nome AS nome_aluno,
+                    al.cpf AS cpf_aluno,
                     p.nome AS nome_professor
                 FROM matricula m
                 INNER JOIN curso c
@@ -264,6 +265,17 @@ router.post(
                         );
                     }
 
+                    const cpfNumeros = String(matriculas[0].cpf_aluno || "")
+                        .replace(/\D/g, "");
+
+                    if (cpfNumeros.length !== 11) {
+                        throw new Error(
+                            "Não foi possível emitir o certificado: CPF do aluno não encontrado ou inválido."
+                        );
+                    }
+
+                    const cpfMascarado = `***.***.***-${cpfNumeros.slice(-2)}`;
+
                     const codigoValidacao = crypto.randomUUID();
 
                     const dataEmissao = new Date().toISOString().slice(0, 10);
@@ -301,7 +313,7 @@ router.post(
                         demo: ambienteDemonstracao,
 
                         alunoNome: matriculas[0].nome_aluno,
-                        cpfMascarado: "***.***.***-**",
+                        cpfMascarado,
 
                         cursoTitulo: matriculas[0].nome_curso,
                         area: matriculas[0].area_tematica,

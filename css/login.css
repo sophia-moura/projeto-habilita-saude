@@ -494,3 +494,78 @@ body:has(.modal-cadastro.ativo) {
   overflow-y: auto;
   overflow-x: hidden;
 }
+
+/* ===== NOVA ORGANIZAÇÃO DO CADASTRO ===== */
+
+.grupo-cadastro {
+  margin-top: 26px;
+}
+
+.grupo-cadastro h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cor-texto, #ffffff);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(120, 160, 220, 0.2);
+}
+
+.grupo-cadastro h3 i {
+  color: #6da5ff;
+  margin-right: 8px;
+}
+
+.grupo-cadastro .input-box {
+  margin-bottom: 17px;
+}
+
+/* Respeita os campos condicionais */
+[hidden] {
+  display: none !important;
+}
+
+/* Select e textarea seguem o padrão dos inputs */
+.grupo-cadastro .input select,
+.grupo-cadastro .input textarea {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+.grupo-cadastro .input select {
+  cursor: pointer;
+}
+
+.grupo-cadastro .input select option {
+  background: #151f33;
+  color: #ffffff;
+}
+
+.grupo-cadastro .input textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.grupo-cadastro .input:has(textarea) {
+  align-items: flex-start;
+}
+
+.grupo-cadastro .input:has(textarea) > i {
+  margin-top: 5px;
+}
+
+.grupo-cadastro .input-box label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .grupo-cadastro {
+    margin-top: 22px;
+  }
+}

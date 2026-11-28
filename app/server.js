@@ -39,18 +39,31 @@ app.use("/api", require("./routes"));
 // ==========================================
 
 app.use((req, res, next) => {
-    const caminho = req.path;
+    let caminho;
 
-    if (
-        caminho === "/app" ||
-        caminho.startsWith("/app/") ||
-        caminho === "/.git" ||
-        caminho.startsWith("/.git/") ||
-        caminho === "/banco" ||
-        caminho.startsWith("/banco/") ||
-        caminho === "/uploads/storage-privado" ||
-        caminho.startsWith("/uploads/storage-privado/")
-    ) {
+    try {
+        caminho = decodeURIComponent(req.path);
+    } catch {
+        return res.sendStatus(400);
+    }
+
+    caminho = path.posix.normalize(
+        "/" + caminho.replace(/\\/g, "/")
+    ).toLowerCase();
+
+    const pastasProtegidas = [
+        "/app",
+        "/.git",
+        "/banco",
+        "/uploads/storage-privado"
+    ];
+
+    const bloqueado = pastasProtegidas.some(pasta =>
+        caminho === pasta ||
+        caminho.startsWith(pasta + "/")
+    );
+
+    if (bloqueado) {
         return res.sendStatus(404);
     }
 

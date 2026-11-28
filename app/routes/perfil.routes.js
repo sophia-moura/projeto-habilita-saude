@@ -3,6 +3,9 @@ const router = express.Router();
 
 const banco = require("../config/database");
 const { uploadFotoPerfil } = require("../middlewares/uploads");
+const {
+    exigirLogin
+} = require("../middlewares/autenticacao");
 
 // Atualizar dados do perfil
 router.put("/perfil", async (req, res) => {
@@ -98,7 +101,7 @@ router.put("/perfil", async (req, res) => {
 });
 
 // Atualizar foto de perfil
-router.post("/perfil/foto", (req, res) => {
+router.post("/perfil/foto", exigirLogin, (req, res) => {
     uploadFotoPerfil.single("foto")(req, res, async (erro) => {
         if (erro) {
             return res.status(400).json({

@@ -848,6 +848,7 @@ body {
   gap: 8px;
   white-space: nowrap;
   transition: 0.2s;
+  margin-top: 12px;
 }
 
 .btn-curso:hover {
@@ -1324,4 +1325,19 @@ body {
   .curso-card-acao button {
     flex: 1;
   }
+}
+
+/* Botão de curso já matriculado */
+.btn-curso.matriculado,
+.btn-curso.matriculado:hover {
+  background: #26344d;
+  color: #aebbd0;
+  border: 1px solid #35445e;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* Remove animação de clique */
+.btn-curso.matriculado:active {
+  transform: none;
 }

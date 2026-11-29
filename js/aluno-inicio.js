@@ -131,20 +131,38 @@
 
     lista.innerHTML = cursosRecomendadosAluno
       .map((curso) => {
+
         const preco = Number(curso.preco) || 0;
-        const textoPreco = preco > 0 ? "Matricular-se · " + preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "Matricular-se grátis";
+
+        // Verifica se o aluno já está matriculado neste curso.
+        const matriculado = cursosAluno.some(
+          (c) => Number(c.id) === Number(curso.id)
+        );
+
+        const textoPreco = preco > 0
+          ? "Matricular-se · " + preco.toLocaleString("pt-BR", {
+              style: "currency",
+              currency: "BRL"
+            })
+          : "Matricular-se grátis";
+
         return `
-      <div class="curso-recomendado">
-        <img src="${fotoCurso(curso.imagem)}" alt="${esc(curso.nome || "Curso")}" />
-        <div class="curso-recomendado-info">
-          <strong>${esc(curso.nome || "Curso")}</strong>
-          <span class="tag-area">${esc(curso.categoria || "Curso")}</span>
-          <span class="tag-area">Professor: ${esc(curso.professor || "Não informado")}</span>
-          <button class="btn-curso" data-matricular="${esc(curso.id)}">
-            Matricular-se
-          </button>
-        </div>
-      </div>`;
+        <div class="curso-recomendado">
+          <img src="${fotoCurso(curso.imagem)}" alt="${esc(curso.nome || "Curso")}" />
+          <div class="curso-recomendado-info">
+            <strong>${esc(curso.nome || "Curso")}</strong>
+            <span class="tag-area">${esc(curso.categoria || "Curso")}</span>
+            <span class="tag-area">Professor: ${esc(curso.professor || "Não informado")}</span>
+
+            <button
+              class="btn-curso ${matriculado ? "matriculado" : ""}"
+              data-matricular="${esc(curso.id)}"
+              ${matriculado ? "disabled" : ""}
+              >
+              ${matriculado ? "Matriculado" : textoPreco}
+            </button>
+          </div>
+        </div>`;
       })
       .join("");
   }
@@ -380,6 +398,23 @@
           ? "Matrícula realizada com sucesso!"
           : "Pagamento simulado aprovado! Matrícula realizada com sucesso."
       );
+
+      // Atualiza o estado local da matrícula.
+      cursosAluno.push({
+        id: idCurso,
+        nome: curso.nome,
+        status: "andamento",
+        progresso: 0
+      });
+
+      // Atualiza visualmente o botão.
+      btn.disabled = true;
+      btn.classList.add("matriculado");
+
+      btn.innerHTML = `
+        <i class="fa-solid fa-lock"></i>
+        Matriculado
+      `;
 
       setTimeout(() => {
         location.href = "aluno-meus-cursos.html";

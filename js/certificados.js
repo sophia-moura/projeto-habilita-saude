@@ -80,6 +80,14 @@
           ${c.area ? `<span class="tag-area">${esc(c.area)}</span>` : ""}
           <h4>${esc(c.nome)}</h4>
 
+          <div class="cert-preview">
+            <iframe
+              src="/api/aluno/certificados/${encodeURIComponent(c.codigoCertificado)}/pdf?visualizar=1#page=1&toolbar=0&navpanes=0&scrollbar=0"
+              title="Prévia do certificado de ${esc(c.nome)}"
+              loading="lazy">
+            </iframe>
+          </div>
+
           <ul class="cert-meta">
             ${horas(c) ? `<li><i class="fa-regular fa-clock"></i> ${horas(c)}h de carga horária</li>` : ""}
             ${c.professor ? `<li><i class="fa-solid fa-chalkboard-user"></i> ${esc(c.professor)}</li>` : ""}

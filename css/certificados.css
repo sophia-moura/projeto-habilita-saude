@@ -449,3 +449,38 @@
     margin-top: 10px;
   }
 }
+
+/* Prévia da primeira página do certificado */
+.cert-preview {
+  width: 100%;
+  height: 210px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #35445e;
+  background: #ffffff;
+}
+
+.cert-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Alinhamento horizontal dos elementos do certificado */
+.cert-info {
+  text-align: left;
+}
+
+.cert-info > .tag-area {
+  margin-left: -12px;
+}
+
+.cert-info > h4,
+.cert-info > .cert-preview,
+.cert-info > .cert-meta,
+.cert-info > .cert-codigo,
+.cert-info > .cert-acoes {
+  text-align: left;
+}

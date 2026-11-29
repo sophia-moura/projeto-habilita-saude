@@ -28,6 +28,13 @@
 
       const resposta = await window.API.get("/usuario-logado");
       const usuario = resposta?.usuario;
+      const primeiroNome = (usuario?.nome || "").trim().split(/\s+/)[0];
+
+      const saudacao = document.getElementById("saudacaoProfessor");
+
+      if (saudacao) {
+        saudacao.textContent = `Olá, ${primeiroNome}!`;
+      }
 
       if (!usuario) return;
 

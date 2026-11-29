@@ -195,14 +195,18 @@
     lista.innerHTML = recentes.map((matricula) => {
       const nome = matricula.nome || "Aluno";
 
-      const avatar =
-        typeof window.HSAvatar === "function"
+      const avatar = matricula.foto ||
+        (typeof window.HSAvatar === "function"
           ? window.HSAvatar(nome)
-          : "./img/perfil.svg";
+          : "./img/perfil.svg");
 
       return `
         <div class="usuario-dashboard">
-          <img src="${esc(avatar)}" alt="${esc(nome)}" />
+          <img
+            src="${esc(avatar)}"
+            alt="Foto de ${esc(nome)}"
+            onerror="this.onerror=null; this.src=window.HSAvatar('${esc(nome)}')"
+          />
 
           <div class="usuario-info">
             <strong>${esc(nome)}</strong>

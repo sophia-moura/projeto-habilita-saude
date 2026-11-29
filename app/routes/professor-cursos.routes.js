@@ -79,6 +79,7 @@ router.get("/professor/usuarios", exigirProfessor, async (req, res) => {
                 a.id_aluno AS alunoId,
                 a.nome,
                 a.email AS email,
+                a.foto_perfil AS foto,
                 c.id_curso AS cursoId,
                 c.nome_curso AS cursoNome,
                 m.progresso,

@@ -121,16 +121,47 @@ router.get(
             }
 
             const [matriculas] = await banco.execute(`
-                SELECT id_matricula
-                FROM matricula
-                WHERE id_aluno = ?
-                  AND id_curso = ?
+                SELECT
+                    m.id_matricula,
+                    c.nivel
+                FROM matricula m
+                INNER JOIN curso c
+                    ON c.id_curso = m.id_curso
+                WHERE m.id_aluno = ?
+                AND m.id_curso = ?
             `, [idAluno, idCurso]);
 
             if (!matriculas.length) {
                 return res.status(403).json({
                     erro: "Você não está matriculado neste curso."
                 });
+            }
+
+            const [resultadoConfig] = await banco.execute(`
+                SELECT configuracao
+                FROM configuracoes_niveis
+                WHERE id_config = 1
+                LIMIT 1
+            `);
+
+            if (!resultadoConfig.length) {
+                throw new Error("Configurações dos níveis não encontradas.");
+            }
+
+            let configuracao = resultadoConfig[0].configuracao;
+
+            if (typeof configuracao === "string") {
+                configuracao = JSON.parse(configuracao);
+            }
+
+            const nivel = String(matriculas[0].nivel || "")
+                .trim()
+                .toLowerCase();
+
+            const aprovacao = Number(configuracao?.[nivel]?.aprovacao);
+
+            if (!Number.isFinite(aprovacao)) {
+                throw new Error("Configuração de aprovação inválida.");
             }
 
             const [modulos] = await banco.execute(`
@@ -193,7 +224,8 @@ router.get(
 
             return res.json({
                 sucesso: true,
-                modulos: resultado
+                modulos: resultado,
+                aprovacao
             });
         } catch (erro) {
             console.error("Erro ao consultar conteúdos do aluno:", erro);

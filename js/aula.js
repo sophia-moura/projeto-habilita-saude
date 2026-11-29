@@ -51,6 +51,7 @@
     );
 
     const modulos = respostaConteudos.modulos || [];
+    const aprovacaoCurso = Number(respostaConteudos.aprovacao);
 
     // Converte o formato da API para o formato usado pela tela.
     const itens = modulos.flatMap((modulo) =>
@@ -260,7 +261,7 @@
 
   async function renderQuiz(it, i, palco) {
     const perguntas = it.perguntas;
-    const nota = Math.min(100, Math.max(1, Number(it.notaMinima) || 70));
+    const nota = Number(aprovacaoCurso);
     let estado = { tentativas: 0, melhor: null };
 
     try {
@@ -272,7 +273,7 @@
         tentativas: Number(historico.tentativas) || 0,
         melhor: historico.melhorNota == null
           ? null
-          : Number(historico.melhorNota)
+          : Number((Number(historico.melhorNota) * 10).toFixed(2))
       };
     } catch (erro) {
       console.error("Erro ao carregar histórico do quiz:", erro);
@@ -357,8 +358,8 @@
       raiz.querySelector("[data-refazer]").addEventListener("click", formulario);
 
       if (aprovado) {
-        concluir(i, false);
-
+        await concluir(i, false);
+  
         if (pct === 100) {
           API.post(`/aluno/aulas/${itens[atual].id_aula}/quiz-perfeito`, {
             respostas

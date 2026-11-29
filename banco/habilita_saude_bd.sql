@@ -558,7 +558,7 @@ CREATE TABLE IF NOT EXISTS quiz_resultado_aluno (
     id_aluno INT UNSIGNED NOT NULL,
     id_aula INT UNSIGNED NOT NULL,
     tentativas INT UNSIGNED NOT NULL DEFAULT 0,
-    melhor_nota DECIMAL(5,2) NULL,
+    melhor_nota DECIMAL(4,2) NULL,
     data_ultima_tentativa DATETIME NULL,
 
     PRIMARY KEY (id_aluno, id_aula),
@@ -574,7 +574,10 @@ CREATE TABLE IF NOT EXISTS quiz_resultado_aluno (
         ON DELETE CASCADE,
 
     CONSTRAINT chk_quiz_melhor_nota
-        CHECK (melhor_nota IS NULL OR melhor_nota BETWEEN 0 AND 100)
+        CHECK (
+            melhor_nota IS NULL
+            OR melhor_nota BETWEEN 0 AND 10
+        )
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS progresso_video_aluno (

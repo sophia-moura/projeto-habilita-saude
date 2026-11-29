@@ -146,6 +146,75 @@ router.post(
                 ? Math.round((totalConcluidas / totalAulas) * 100)
                 : 0;
 
+            // Verificar se todos os quizzes do curso foram aprovados.
+            const [resumoQuizzes] = await conexao.execute(`
+                SELECT COUNT(*) AS total
+                FROM modulo m
+                INNER JOIN aula a
+                    ON a.id_modulo = m.id_modulo
+                WHERE m.id_curso = ?
+                AND a.tipo = 'quiz'
+            `, [idCurso]);
+
+            const totalQuizzes = Number(resumoQuizzes[0].total);
+
+            // Curso sem quizzes: não bloqueia a aprovação.
+            let todosQuizzesAprovados = totalQuizzes === 0;
+
+            if (totalQuizzes > 0) {
+                const [configuracoes] = await conexao.execute(`
+                    SELECT configuracao
+                    FROM configuracoes_niveis
+                    WHERE id_config = 1
+                    LIMIT 1
+                `);
+
+                if (!configuracoes.length) {
+                    throw new Error("Configurações dos níveis não encontradas.");
+                }
+
+                const configuracao = typeof configuracoes[0].configuracao === "string"
+                    ? JSON.parse(configuracoes[0].configuracao)
+                    : configuracoes[0].configuracao;
+
+                const nivel = String(matriculas[0].nivel || "")
+                    .trim()
+                    .toLowerCase();
+
+                const percentualAprovacao = Number(
+                    configuracao?.[nivel]?.aprovacao
+                );
+
+                if (
+                    !Number.isFinite(percentualAprovacao) ||
+                    percentualAprovacao < 0 ||
+                    percentualAprovacao > 100
+                ) {
+                    throw new Error("Limite de aprovação inválido para o nível do curso.");
+                }
+
+                const notaMinima = percentualAprovacao / 10;
+
+                const [resultadoAprovacao] = await conexao.execute(`
+                    SELECT COUNT(*) AS aprovados
+                    FROM modulo m
+                    INNER JOIN aula a
+                        ON a.id_modulo = m.id_modulo
+                    INNER JOIN quiz_resultado_aluno qra
+                        ON qra.id_aula = a.id_aula
+                    AND qra.id_aluno = ?
+                    WHERE m.id_curso = ?
+                    AND a.tipo = 'quiz'
+                    AND qra.melhor_nota >= ?
+                `, [idAluno, idCurso, notaMinima]);
+
+                todosQuizzesAprovados =
+                    Number(resultadoAprovacao[0].aprovados) === totalQuizzes;
+            }
+
+            const cursoAprovado =
+                progresso >= 100 && todosQuizzesAprovados;
+            
             // Garantir que o aluno tenha um registro de gamificação.
             await conexao.execute(`
                 INSERT IGNORE INTO gamificacao_aluno (id_aluno)
@@ -172,7 +241,7 @@ router.post(
             }
 
             // Conceder 100 XP ao concluir o curso, apenas uma vez.
-            if (progresso >= 100) {
+            if (cursoAprovado) {
                 const [xpCurso] = await conexao.execute(`
                     INSERT IGNORE INTO historico_xp (
                         id_aluno,
@@ -197,16 +266,16 @@ router.post(
                 UPDATE matricula
                 SET progresso = ?,
                     situacao = CASE
-                        WHEN ? >= 100 THEN 'aprovado'
+                        WHEN ? = 1 THEN 'aprovado'
                         ELSE situacao
                     END,
                     ultimo_acesso = NOW()
                 WHERE id_aluno = ?
                 AND id_curso = ?
-            `, [progresso, progresso, idAluno, idCurso]);
+            `, [progresso, cursoAprovado ? 1 : 0, idAluno, idCurso]);
 
             // Conceder 25 XP ao professor pela conclusão do curso.
-            if (progresso >= 100) {
+            if (cursoAprovado) {
                 await registrarXpProfessor(
                     conexao,
                     aulas[0].id_professor,
@@ -220,7 +289,7 @@ router.post(
             let certificadoEmitido = false;
 
             if (
-                progresso >= 100 &&
+                cursoAprovado &&
                 matriculas[0].tipoCertificado !== "Sem Certificado"
             ) {
                 // Verificar se já existe certificado para esta matrícula.

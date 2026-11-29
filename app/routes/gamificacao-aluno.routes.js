@@ -415,7 +415,7 @@ router.post("/aluno/aulas/:id/quiz-historico", exigirLogin, exigirAluno, async (
             resposta === Number(perguntas[indice].correta)
         ).length;
 
-        const nota = Math.round((acertos / perguntas.length) * 100);
+        const nota = Number(((acertos / perguntas.length) * 10).toFixed(2));
 
         await banco.execute(`
             INSERT INTO quiz_resultado_aluno (

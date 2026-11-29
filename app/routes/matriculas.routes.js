@@ -25,6 +25,7 @@ router.get(
                     m.id_matricula AS idMatricula,
                     m.id_curso AS id,
                     c.nome_curso AS nome,
+                    c.subtitulo AS subtitulo,
                     c.area_tematica AS area,
                     c.area_tematica AS categoria,
                     c.imagem_url AS imagem,

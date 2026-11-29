@@ -45,6 +45,17 @@
       return void location.replace("aluno-meus-cursos.html");
     }
 
+    console.log("CURSO SELECIONADO:", meu);
+    console.log("SUBTÍTULO RECEBIDO DO BANCO:", meu?.subtitulo);
+
+    // Exibe o nome e a descrição cadastrados pelo professor.
+    $("tituloCurso").textContent = meu.nome || "Curso";
+
+    $("subtituloCurso").textContent =
+      meu.subtitulo || "Acompanhe os conteúdos deste curso.";
+
+    $("breadcrumbCurso").textContent = meu.nome || "Curso";
+
     // Busca os módulos e as aulas autorizados pela API.
     const respostaConteudos = await API.get(
       `/aluno/cursos/${id}/conteudos`

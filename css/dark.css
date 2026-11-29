@@ -728,22 +728,35 @@ html[data-theme="dark"] {
   background: var(--hs-card);
 }
 :where(html[data-theme="dark"]) .faq-item {
-  border-bottom-color: var(--hs-borda);
+  background: var(--hs-card);
+  border-color: var(--hs-borda);
+}
+:where(html[data-theme="dark"]) .faq-item:hover {
+  border-color: #355783;
+}
+:where(html[data-theme="dark"]) .faq-item.aberto {
+  background: #192943;
+  border-color: #31517d;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
 }
 :where(html[data-theme="dark"]) .faq-pergunta {
   color: var(--hs-titulo);
 }
 :where(html[data-theme="dark"]) .faq-pergunta:hover {
-  color: var(--hs-azul);
+  color: #75adff;
+  background: rgba(79, 140, 255, .06);
+}
+:where(html[data-theme="dark"]) .faq-item.aberto .faq-pergunta {
+  color: #75adff;
 }
 :where(html[data-theme="dark"]) .faq-pergunta i {
   color: var(--hs-legenda);
 }
 :where(html[data-theme="dark"]) .faq-item.aberto .faq-pergunta i {
-  color: var(--hs-azul);
+  color: #75adff;
 }
 :where(html[data-theme="dark"]) .faq-resposta p {
-  color: var(--hs-legenda);
+  color: #b6c9e2;
 }
 :where(html[data-theme="dark"]) .input-box-suporte label {
   color: var(--hs-corpo);

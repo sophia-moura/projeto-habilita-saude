@@ -45,14 +45,16 @@
       <button type="button" class="hsas-launch" aria-controls="hsas-dialog" aria-expanded="false" aria-label="Abrir assistente do HabilitaSaúde"><span class="hsas-launch-icon" aria-hidden="true">✦</span><span>Precisa de ajuda?</span></button>
       <section class="hsas-dialog" id="hsas-dialog" aria-label="Assistente virtual" hidden>
         <header class="hsas-head"><div class="hsas-logo" aria-hidden="true">✦</div><div class="hsas-head-title"><strong>Assistente Habilita</strong><small><span class="hsas-dot"></span>Ajuda interativa</small></div><button class="hsas-close" aria-label="Fechar assistente" type="button">×</button></header>
-        <div class="hsas-mode" aria-label="Escolher tipo de ajuda"><span>Orientação para</span><div role="group" aria-label="Perfil"><button type="button" data-mode="aluno">Aluno</button><button type="button" data-mode="professor">Professor</button></div></div>
+        <div class="hsas-mode" aria-label="Perfil de orientação"><span>Orientação para</span><strong class="hsas-mode-current">${modo === 'professor' ? 'Professor' : 'Aluno'}</strong></div>
         <div class="hsas-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Mensagens do assistente"></div>
-        <div class="hsas-suggestions"><p>Dúvidas frequentes</p><div class="hsas-chips"></div></div>
+        <div class="hsas-suggestions"><button type="button" class="hsas-faq-toggle" aria-expanded="false"><span>Dúvidas frequentes</span><span class="hsas-faq-arrow">⌄</span></button><div class="hsas-chips"></div></div>
         <form class="hsas-form"><label class="hsas-sr" for="hsas-input">Sua pergunta</label><input id="hsas-input" type="text" placeholder="Digite sua dúvida..." maxlength="240" autocomplete="off"><button type="submit" aria-label="Enviar pergunta">➜</button></form>
         <div class="hsas-note">Respostas automáticas • Não é atendimento humano nem IA clínica</div>
       </section>`;
     document.body.append(dom);
     const launch = dom.querySelector('.hsas-launch'), dlg = dom.querySelector('.hsas-dialog'), msg = dom.querySelector('.hsas-messages'), chips = dom.querySelector('.hsas-chips'), form = dom.querySelector('.hsas-form'), input = dom.querySelector('#hsas-input'), close = dom.querySelector('.hsas-close');
+    const faqToggle = dom.querySelector('.hsas-faq-toggle');
+    let faqExpanded = false;
     function addMessage(text, who='bot', action=null) {
       const item=document.createElement('div'); item.className=`hsas-message hsas-${who}`;
       const bubble=document.createElement('div'); bubble.className='hsas-bubble';bubble.textContent=text;item.appendChild(bubble);
@@ -67,10 +69,20 @@
       flags.historico=true;
     }
     function renderChips() {
-      data=modo === 'professor' ? professor : aluno;
-      dom.querySelectorAll('[data-mode]').forEach(b=>{const sel=b.dataset.mode===modo;b.classList.toggle('selected',sel);b.setAttribute('aria-pressed',String(sel));});
+      data = modo === 'professor' ? professor : aluno;
       chips.replaceChildren();
-      data.slice(0,6).forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.emoji+' '+x.title; b.addEventListener('click',()=>answer(x.title,x));chips.appendChild(b);});
+
+      data.slice(0, 6).forEach(x => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = x.emoji + ' ' + x.title;
+
+        b.addEventListener('click', () => {
+          answer(x.title, x);
+        });
+
+        chips.appendChild(b);
+      });
     }
     function answer(question, forced=null){
       const q=normalizar(question);if(!q)return;
@@ -86,12 +98,11 @@
       if(match) addMessage(match.answer,'bot',match);
       else addMessage('Ainda não tenho uma resposta cadastrada para isso. Posso ajudar com cursos, certificados, progresso, navegação e suporte. Escolha uma das dúvidas frequentes acima.');
     }
-    function setModo(next){modo=next;renderChips();boasVindas();}
     function show(visible){flags.visivel=visible;dlg.hidden=!visible;launch.setAttribute('aria-expanded',String(visible)); launch.classList.toggle('open',visible); if(visible){if(!flags.historico)boasVindas();input.focus();}else launch.focus();}
     launch.addEventListener('click',()=>show(!flags.visivel));
     close.addEventListener('click',()=>show(false));
     dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();show(false);}});
-    dom.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setModo(b.dataset.mode)));
+    faqToggle.addEventListener('click', () => {faqExpanded = !faqExpanded;faqToggle.setAttribute('aria-expanded',String(faqExpanded));chips.classList.toggle('expanded', faqExpanded);});
     form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';answer(q);input.focus();});
     renderChips();
   };

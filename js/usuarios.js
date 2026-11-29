@@ -70,7 +70,10 @@
         : "—";
 
       const nota = m.nota !== null && m.nota !== undefined
-        ? m.nota
+        ? Number(m.nota).toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          })
         : "—";
 
       return `

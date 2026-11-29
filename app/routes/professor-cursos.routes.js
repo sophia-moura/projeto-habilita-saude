@@ -84,7 +84,7 @@ router.get("/professor/usuarios", exigirProfessor, async (req, res) => {
                 c.nome_curso AS cursoNome,
                 m.progresso,
                 m.situacao,
-                m.nota_final AS nota,
+                media_quiz.nota AS nota,
                 m.data_matricula AS dataMatricula,
                 cert.codigo_validacao AS certificado
             FROM matricula m
@@ -92,6 +92,24 @@ router.get("/professor/usuarios", exigirProfessor, async (req, res) => {
                 ON a.id_aluno = m.id_aluno
             INNER JOIN curso c
                 ON c.id_curso = m.id_curso
+            LEFT JOIN (
+                SELECT
+                    qra.id_aluno,
+                    mo.id_curso,
+                    ROUND(AVG(qra.melhor_nota), 2) AS nota
+                FROM quiz_resultado_aluno qra
+                INNER JOIN aula au
+                    ON au.id_aula = qra.id_aula
+                INNER JOIN modulo mo
+                    ON mo.id_modulo = au.id_modulo
+                WHERE au.tipo = 'quiz'
+                AND qra.melhor_nota IS NOT NULL
+                GROUP BY
+                    qra.id_aluno,
+                    mo.id_curso
+            ) media_quiz
+                ON media_quiz.id_aluno = m.id_aluno
+            AND media_quiz.id_curso = m.id_curso
             LEFT JOIN certificado cert
                 ON cert.id_certificado = (
                     SELECT c2.id_certificado

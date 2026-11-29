@@ -67,16 +67,13 @@
     }
   }
   const listaTickets = document.getElementById("listaTickets");
-  const modalTicket = document.getElementById("modalTicket");
   const modalChat = document.getElementById("modalChat");
-  const btnNovoTicket = document.getElementById("btnNovoTicket");
-  const salvarTicket = document.getElementById("salvarTicket");
   const mensagensTicket = document.getElementById("mensagensTicket");
   const filtroStatus = document.getElementById("filtroStatus");
   const campoNovaMensagem = document.getElementById("novaMensagem");
   const btnEnviarMensagem = document.getElementById("btnEnviarMensagem");
 
-  if (!listaTickets || !modalTicket || !modalChat) return;
+if (!listaTickets || !modalChat) return;
 
   let ticketAtual = null;
 
@@ -154,12 +151,11 @@
   function fecharModal(modal) {
     modal.classList.remove("ativo");
     modal.setAttribute("aria-hidden", "true");
-    if (!modalTicket.classList.contains("ativo") && !modalChat.classList.contains("ativo")) {
+
+    if (!modalChat.classList.contains("ativo")) {
       document.body.style.overflow = "";
     }
   }
-
-  btnNovoTicket?.addEventListener("click", () => abrirModal(modalTicket));
 
   async function excluirTicket(id) {
     if (!confirm("Deseja realmente excluir este chamado?")) return;
@@ -300,7 +296,7 @@
 
   filtroStatus?.addEventListener("change", renderizarTickets);
 
-  [modalTicket, modalChat].forEach((modal) => {
+  [modalChat].forEach((modal) => {
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
     modal.setAttribute("aria-hidden", "true");
@@ -313,10 +309,135 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (modalChat.classList.contains("ativo")) fecharModal(modalChat);
-    else if (modalTicket.classList.contains("ativo")) fecharModal(modalTicket);
+    if (e.key === "Escape" && modalChat.classList.contains("ativo")) {
+      fecharModal(modalChat);
+    }
   });
 
   carregarTickets();
+})();
+
+// ==========================================
+// FAQ DO PROFESSOR
+// ==========================================
+
+(function () {
+  const esc =
+    (window.HS && HS.esc) ||
+    ((t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]));
+
+  const perguntasFaqProfessor = [
+    {
+      pergunta: "Como criar um novo curso?",
+      resposta:
+        "Acesse a opção 'Criar curso' no menu lateral. Nessa área você poderá cadastrar as informações do curso, definir sua estrutura e adicionar os conteúdos das aulas."
+    },
+    {
+      pergunta: "Como editar um curso que já foi criado?",
+      resposta:
+        "Acesse 'Meus cursos' para consultar seus cursos cadastrados. Selecione o curso desejado para acessar as opções de gerenciamento disponíveis."
+    },
+    {
+      pergunta: "Como adicionar conteúdos às aulas?",
+      resposta:
+        "Na organização do curso, você poderá estruturar os módulos e suas aulas, adicionando conteúdos como vídeos, materiais em PDF, lições em texto, questionários e atividades, conforme os recursos disponíveis."
+    },
+    {
+      pergunta: "Como acompanho o desempenho dos alunos?",
+      resposta:
+        "Acesse a opção 'Relatórios' no menu lateral. Nessa área você poderá consultar informações relacionadas ao desempenho e ao andamento dos cursos."
+    },
+    {
+      pergunta: "Como consultar os usuários cadastrados?",
+      resposta:
+        "Acesse 'Usuários' no menu lateral para consultar os usuários registrados na plataforma e visualizar as informações disponibilizadas pelo sistema."
+    },
+    {
+      pergunta: "Como responder a um chamado de um aluno?",
+      resposta:
+        "Na seção de chamados, localize o chamado desejado e clique em 'Abrir'. Você poderá visualizar a conversa e enviar uma resposta diretamente ao aluno pelo campo de mensagens."
+    },
+    {
+      pergunta: "O que significam os status dos chamados?",
+      resposta:
+        "Aberto: chamado recebido e aguardando atendimento. Andamento: chamado que está sendo atendido. Resolvido: chamado cujo atendimento foi finalizado."
+    },
+    {
+      pergunta: "Como acompanho os chamados recebidos?",
+      resposta:
+        "Na parte inferior da página de suporte, utilize o filtro de status para visualizar todos os chamados ou somente aqueles que estão abertos, em andamento ou resolvidos."
+    },
+    {
+      pergunta: "Onde posso consultar as informações financeiras?",
+      resposta:
+        "Acesse a opção 'Finanças' no menu lateral para consultar as informações financeiras disponibilizadas na plataforma."
+    },
+    {
+      pergunta: "Como altero minhas informações de perfil?",
+      resposta:
+        "Clique no seu perfil, localizado no canto superior direito da plataforma, para acessar suas informações cadastrais."
+    }
+  ];
+
+  const lista = document.getElementById("listaFaqProfessor");
+  const busca = document.getElementById("buscaFaqProfessor");
+
+  if (!lista || !busca) return;
+
+  function renderizarFaq(termo = "") {
+    const filtradas = perguntasFaqProfessor.filter(item =>
+      item.pergunta.toLowerCase().includes(termo.toLowerCase()) ||
+      item.resposta.toLowerCase().includes(termo.toLowerCase())
+    );
+
+    if (!filtradas.length) {
+      lista.innerHTML = `
+        <p class="vazio">
+          Nenhuma pergunta encontrada.
+        </p>
+      `;
+      return;
+    }
+
+    lista.innerHTML = filtradas.map((item, indice) => `
+      <div class="faq-item">
+        <button
+          class="faq-pergunta"
+          type="button"
+          aria-expanded="false"
+          data-faq="${indice}"
+        >
+          <span>${esc(item.pergunta)}</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <div class="faq-resposta">
+          <p>${esc(item.resposta)}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  lista.addEventListener("click", (e) => {
+    const botao = e.target.closest(".faq-pergunta");
+
+    if (!botao) return;
+
+    const item = botao.closest(".faq-item");
+    const aberto = item.classList.toggle("aberto");
+
+    botao.setAttribute("aria-expanded", String(aberto));
+  });
+
+  busca.addEventListener("input", () => {
+    renderizarFaq(busca.value.trim());
+  });
+
+  renderizarFaq();
 })();

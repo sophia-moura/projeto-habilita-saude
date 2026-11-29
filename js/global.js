@@ -273,6 +273,7 @@ window.API = {
       ["relatorios.html", "chart-line", "Relatórios"],
       ["financas.html", "chart-pie", "Finanças"],
       ["configuracoes-niveis.html", "gear", "Configurações"],
+      ["professor-suporte.html", "circle-question", "Suporte"],
     ],
   };
   const ativoComo = { "aula.html": "aluno-meus-cursos.html" };

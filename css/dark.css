@@ -1418,3 +1418,11 @@ html[data-theme="dark"] [style*="color:#718096"],
 html[data-theme="dark"] [style*="color: #718096"] {
   color: var(--hs-legenda) !important;
 }
+
+:where(html[data-theme="dark"]) .canal-card {
+  background: var(--hs-card);
+  border: 1px solid var(--hs-borda);
+}
+:where(html[data-theme="dark"]) .canal-card strong {
+  color: var(--hs-titulo);
+}

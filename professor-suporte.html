@@ -82,6 +82,12 @@
                 Configurações
               </a>
             </li>
+            <li>
+              <a href="./professor-suporte.html" class="menu-ativo" aria-current="page">
+                <i class="fa-solid fa-circle-question"></i>
+                Suporte
+              </a>
+            </li>
             </ul>
           </nav>
         </div>
@@ -116,7 +122,7 @@
               <span id="badgeNotificacao"></span>
             </a>
             <a href="./perfil.html" class="user-top" aria-label="Meu perfil">
-              <img id="fotoUsuarioTop" src="./img/perfil.svg" alt="" />
+              <img id="fotoUsuarioTop" alt="Foto do professor" />
               <span id="nomeUsuarioTop"></span>
             </a>
           </div>
@@ -124,34 +130,65 @@
 
         <div class="content">
         <div class="page-header">
-          <div class="page-title">
-            <h1>Suporte</h1>
-            <p>Tire dúvidas ou abra um chamado para a equipe.</p>
-          </div>
-          <div class="page-actions">
-            <button type="button" id="btnNovoTicket" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Novo ticket</button>
+        <div class="page-title">
+          <h1>Suporte</h1>
+          <p>Tire dúvidas e responda às dúvidas dos alunos.</p>
+        </div>
+      </div>
+
+      <!-- CANAIS DE SUPORTE -->
+      <section class="canais-suporte">
+
+        <div class="canal-card">
+          <i class="fa-regular fa-envelope canal-email"></i>
+
+          <div>
+            <strong>E-mail</strong>
+            <small>suporte@habilitasaude.com</small>
+            <span class="canal-prazo">Resposta em até 24h</span>
           </div>
         </div>
 
+        <div class="canal-card">
+          <i class="fa-brands fa-whatsapp canal-whatsapp"></i>
+
+          <div>
+            <strong>WhatsApp</strong>
+            <small>(61) 9 9999-0000</small>
+            <span class="canal-prazo">Seg a sex, 8h às 18h</span>
+          </div>
+        </div>
+
+        <div class="canal-card">
+          <i class="fa-solid fa-chalkboard-user canal-professor"></i>
+
+          <div>
+            <strong>Falar com a equipe</strong>
+            <small>Suporte e orientação sobre a plataforma</small>
+            <span class="canal-prazo">Atendimento aos professores</span>
+          </div>
+        </div>
+      </section>
 
         
 
-        <section class="acoes-suporte">
-          <button>
-            <i class="fa-solid fa-ticket"></i>
-            Meus tickets
-          </button>
-          
+        <section class="card card-faq-professor">
+          <div class="card-topo">
+            <h3>Perguntas frequentes (FAQ)</h3>
+            <p>Consulte orientações sobre as funcionalidades da plataforma.</p>
+          </div>
 
-          <button>
-            <i class="fa-solid fa-book"></i>
-            FAQ
-          </button>
+          <div class="busca busca-faq">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="buscaFaqProfessor"
+              placeholder="Buscar uma dúvida..."
+              aria-label="Buscar uma pergunta frequente"
+            />
+          </div>
 
-          <button>
-            <i class="fa-solid fa-phone"></i>
-            Contato
-          </button>
+          <div id="listaFaqProfessor" class="lista-faq"></div>
         </section>
 
         <select id="filtroStatus" aria-label="Filtrar tickets por status">
@@ -201,34 +238,6 @@
         </section>
 
         <section id="listaTickets"></section>
-
-        <div id="modalTicket" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalTicket">
-          <div class="modal-content">
-            <button type="button" class="modal-fechar" data-fechar-modal aria-label="Fechar">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h2 id="tituloModalTicket">Novo ticket</h2>
-
-            <label for="tituloTicket" class="sr-only">Título do ticket</label>
-            <input type="text" id="tituloTicket" placeholder="Título" />
-
-            <label for="prioridadeTicket" class="sr-only">Prioridade</label>
-            <select id="prioridadeTicket">
-              <option>Baixa</option>
-              <option>Média</option>
-              <option>Alta</option>
-            </select>
-
-            <label for="mensagemTicket" class="sr-only">Descrição do problema</label>
-            <textarea
-              id="mensagemTicket"
-              rows="6"
-              placeholder="Descreva seu problema"
-            ></textarea>
-
-            <button id="salvarTicket">Abrir chamado</button>
-          </div>
-        </div>
 
         <div id="modalChat" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalChat">
           <div class="modal-content">

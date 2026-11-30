@@ -7,6 +7,9 @@ const session = require("express-session");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Necessário atrás do proxy HTTPS da hospedagem (Railway/Render)
+app.set("trust proxy", 1);
+
 // ==========================================
 // MIDDLEWARES GLOBAIS
 // ==========================================
@@ -20,7 +23,7 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: "auto",
         sameSite: "lax",
         path: "/",
         maxAge: 1000 * 60 * 60 * 2

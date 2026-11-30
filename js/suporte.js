@@ -379,9 +379,7 @@
                     <span>${esc(formatarData(msg.data))}</span>
                 </div>
 
-                <div class="mensagem-texto">
-                    ${esc(msg.texto || "")}
-                </div>
+                <div class="mensagem-texto">${esc(msg.texto)}</div>
 
                 ${msg.autor === "suporte" && msg.id && !resolvido ? `
                     <div class="mensagem-acoes">
@@ -497,10 +495,15 @@
 
       chamadoSelecionado.mensagens = (dados.mensagens || []).map((msg) => ({
         id: msg.id ?? msg.id_mensagem ?? msg.mensagem_id,
-        autor: msg.remetente === "professor" ? "suporte" : "usuario",
+
+        autor: msg.remetente === "professor"
+            ? "suporte"
+            : "usuario",
+
         nomeAutor: msg.remetente === "professor"
-            ? "Professor"
-            : (chamadoSelecionado.nomeAluno || "Aluno"),
+            ? (dados.chamado.nomeProfessor || "Professor")
+            : (dados.chamado.nomeAluno || chamadoSelecionado.nomeAluno || "Aluno"),
+
         texto: msg.mensagem,
         data: msg.data
       }));

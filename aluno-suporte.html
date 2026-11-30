@@ -219,6 +219,50 @@
       </main>
     </div>
 
+    <!-- MODAL DE CONVERSA DO CHAMADO -->
+    <div
+      id="modalChatAluno"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloModalChatAluno"
+      aria-hidden="true"
+    >
+      <div class="modal-content">
+
+        <button
+          type="button"
+          class="modal-fechar"
+          data-fechar-chat-aluno
+          aria-label="Fechar"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2 id="tituloModalChatAluno">Conteúdo do chamado</h2>
+
+        <div id="mensagensChamadoAluno"></div>
+
+        <div class="enviar-mensagem">
+          <label for="novaMensagemAluno" class="sr-only">
+            Mensagem
+          </label>
+
+          <input
+            type="text"
+            id="novaMensagemAluno"
+            placeholder="Digite sua mensagem"
+            maxlength="2000"
+          />
+
+          <button type="button" id="btnEnviarMensagemAluno">
+            Enviar
+          </button>
+
+        </div>
+      </div>
+    </div>
+
     <script src="./js/global.js"></script>
     <script src="./js/user.js"></script>
     <script src="./js/gamificacao.js"></script>

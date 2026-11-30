@@ -302,10 +302,13 @@ router.get("/professor/suporte/:id/mensagens", exigirLogin, exigirProfessor, asy
                 cs.id_chamado,
                 cs.descricao,
                 cs.data_abertura,
-                a.nome AS nomeAluno
+                a.nome AS nomeAluno,
+                p.nome AS nomeProfessor
             FROM chamado_suporte cs
             INNER JOIN aluno a
                 ON a.id_aluno = cs.id_aluno
+            INNER JOIN professor p
+                ON p.id_professor = cs.id_professor
             WHERE cs.id_chamado = ?
               AND cs.id_professor = ?
         `, [idChamado, idProfessor]);
@@ -321,7 +324,7 @@ router.get("/professor/suporte/:id/mensagens", exigirLogin, exigirProfessor, asy
                 id_mensagem AS id,
                 remetente,
                 mensagem,
-                DATE_FORMAT(data_envio, '%d/%m/%Y %H:%i') AS data
+                data_envio AS data
             FROM mensagem_chamado
             WHERE id_chamado = ?
             ORDER BY data_envio ASC, id_mensagem ASC
@@ -511,15 +514,37 @@ router.get(
         try {
             const idAluno = req.session.usuario.id;
             const idChamado = Number(req.params.id);
-
+       
             const [chamados] = await banco.execute(`
                 SELECT
-                    id_chamado AS id,
-                    descricao,
-                    data_abertura AS data,
-                    status
-                FROM chamado_suporte
-                WHERE id_chamado = ? AND id_aluno = ?
+                    cs.id_chamado AS id,
+                    cs.assunto AS assunto,
+                    cs.descricao AS descricao,
+                    cs.data_abertura AS data,
+                    cs.status AS status,
+
+                    a.nome AS nomeAluno,
+
+                    COALESCE(p.nome, pc.nome) AS nomeProfessor
+
+                FROM chamado_suporte cs
+
+                INNER JOIN aluno a
+                    ON a.id_aluno = cs.id_aluno
+
+                LEFT JOIN professor p
+                    ON p.id_professor = cs.id_professor
+
+                LEFT JOIN curso c
+                    ON c.nome_curso = cs.curso
+
+                LEFT JOIN professor pc
+                    ON pc.id_professor = c.id_professor
+
+                WHERE cs.id_chamado = ?
+                AND cs.id_aluno = ?
+
+                LIMIT 1
             `, [idChamado, idAluno]);
 
             if (!chamados.length) {

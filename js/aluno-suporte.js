@@ -184,6 +184,296 @@ btnEnviarChamado.addEventListener("click", enviarChamado);
 
 const listaChamados = document.getElementById("listaChamados");
 
+// ==========================================
+// CONVERSA DO ALUNO COM O PROFESSOR
+// ==========================================
+
+const modalChatAluno = document.getElementById("modalChatAluno");
+const mensagensChamadoAluno = document.getElementById("mensagensChamadoAluno");
+const campoMensagemAluno = document.getElementById("novaMensagemAluno");
+const btnEnviarMensagemAluno = document.getElementById("btnEnviarMensagemAluno");
+
+let chamadoAtualAluno = null;
+
+function fecharConversaAluno() {
+  modalChatAluno.classList.remove("ativo");
+  modalChatAluno.setAttribute("aria-hidden", "true");
+  chamadoAtualAluno = null;
+}
+
+async function abrirConversaAluno(id) {
+  try {
+    const resposta = await fetch(
+      `/api/aluno/suporte/${id}/mensagens`
+    );
+
+    const dados = await resposta.json();
+
+    console.log("DADOS RECEBIDOS DO CHAMADO:", dados.chamado);
+    if (!resposta.ok) {
+      throw new Error(dados.erro || "Não foi possível carregar a conversa.");
+    }
+
+    chamadoAtualAluno = {
+        id: Number(id),
+        status: dados.chamado.status,
+        assunto: dados.chamado.assunto || "Chamado",
+        nomeAluno: dados.chamado.nomeAluno || "Aluno",
+        nomeProfessor: dados.chamado.nomeProfessor || "Professor"
+    };
+
+    modalChatAluno.classList.add("ativo");
+    modalChatAluno.setAttribute("aria-hidden", "false");
+
+    document.getElementById("tituloModalChatAluno").textContent =
+      chamadoAtualAluno.assunto;
+
+    renderizarMensagensAluno(dados.mensagens || []);
+
+  } catch (erro) {
+    console.error("Erro ao abrir conversa:", erro);
+    alert(erro.message);
+  }
+}
+  
+function formatarDataAluno(data) {
+  if (!data) return "—";
+
+  // A API já pode enviar a data formatada.
+  if (typeof data === "string") {
+      const dataBrasileira = data.match(
+          /^(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})$/
+      );
+
+      if (dataBrasileira) {
+          return `${dataBrasileira[1]}, ${dataBrasileira[2]}`;
+      }
+  }
+
+  // Caso seja uma data ISO ou um objeto Date.
+  const dataConvertida = new Date(data);
+
+  if (Number.isNaN(dataConvertida.getTime())) {
+      return "—";
+  }
+
+  return new Intl.DateTimeFormat("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+  }).format(dataConvertida);
+}
+
+function renderizarMensagensAluno(mensagens) {
+  const resolvido = chamadoAtualAluno?.status === "resolvido";
+
+  if (!mensagensChamadoAluno) return;
+
+  if (!mensagens.length) {
+    mensagensChamadoAluno.innerHTML =
+      "<p>Nenhuma mensagem encontrada.</p>";
+  } else {
+    mensagensChamadoAluno.innerHTML = mensagens.map((msg) => {
+      const mensagemDoAluno = msg.remetente === "aluno";
+
+      const classe = mensagemDoAluno ? "usuario" : "suporte";
+
+      const nome = mensagemDoAluno
+        ? (chamadoAtualAluno.nomeAluno || "Aluno")
+        : (chamadoAtualAluno.nomeProfessor || "Professor");
+
+      return `
+        <div class="mensagem ${classe}">
+
+          <div class="mensagem-cabecalho">
+            <strong>${esc(nome)}</strong>
+            <span>${esc(formatarDataAluno(msg.data))}</span>
+          </div>
+
+          <div class="mensagem-texto">${esc(msg.mensagem || "")}</div>
+
+          ${
+            mensagemDoAluno && !resolvido
+              ? `
+                <div class="mensagem-acoes">
+                  <button
+                    type="button"
+                    data-editar-mensagem-aluno="${msg.id ?? "inicial"}"
+                  >
+                    <i class="fa-solid fa-pen"></i>
+                    Editar
+                  </button>
+                </div>
+              `
+              : ""
+          }
+
+        </div>
+      `;
+    }).join("");
+  }
+
+  campoMensagemAluno.disabled = resolvido;
+  btnEnviarMensagemAluno.disabled = resolvido;
+
+  campoMensagemAluno.placeholder = resolvido
+    ? "Este chamado foi resolvido."
+    : "Digite sua mensagem";
+
+  mensagensChamadoAluno.scrollTop =
+    mensagensChamadoAluno.scrollHeight;
+}
+
+// Enviar mensagem ao professor
+async function enviarMensagemAluno() {
+  const texto = campoMensagemAluno.value.trim();
+
+  if (!texto || !chamadoAtualAluno) return;
+
+  if (chamadoAtualAluno.status === "resolvido") {
+    alert("Este chamado já foi resolvido.");
+    return;
+  }
+
+  try {
+    btnEnviarMensagemAluno.disabled = true;
+
+    const resposta = await fetch(
+      `/api/aluno/suporte/${chamadoAtualAluno.id}/mensagens`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          mensagem: texto.slice(0, 2000)
+        })
+      }
+    );
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(dados.erro || "Não foi possível enviar a mensagem.");
+    }
+
+    campoMensagemAluno.value = "";
+
+    await abrirConversaAluno(chamadoAtualAluno.id);
+    await renderizarChamados();
+
+  } catch (erro) {
+    console.error("Erro ao enviar mensagem:", erro);
+    alert(erro.message);
+
+  } finally {
+    if (chamadoAtualAluno?.status !== "resolvido") {
+      btnEnviarMensagemAluno.disabled = false;
+    }
+  }
+}
+
+btnEnviarMensagemAluno.addEventListener(
+  "click",
+  enviarMensagemAluno
+);
+
+campoMensagemAluno.addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter") {
+    evento.preventDefault();
+    enviarMensagemAluno();
+  }
+});
+
+// Editar mensagem enviada pelo aluno
+mensagensChamadoAluno.addEventListener("click", async (evento) => {
+  const botao = evento.target.closest(
+    "[data-editar-mensagem-aluno]"
+  );
+
+  if (!botao || !chamadoAtualAluno) return;
+
+  if (chamadoAtualAluno.status === "resolvido") {
+    alert("Este chamado já foi resolvido.");
+    return;
+  }
+
+  const idMensagem = botao.dataset.editarMensagemAluno;
+
+  const mensagemElemento = botao
+    .closest(".mensagem")
+    .querySelector(".mensagem-texto");
+
+  const mensagemAtual = mensagemElemento.textContent.trim();
+
+  const novaMensagem = prompt(
+    "Edite sua mensagem:",
+    mensagemAtual
+  );
+
+  if (novaMensagem === null) return;
+
+  if (!novaMensagem.trim()) {
+    alert("A mensagem não pode ficar vazia.");
+    return;
+  }
+
+  const idChamado = chamadoAtualAluno.id;
+
+  try {
+    const url = idMensagem === "inicial"
+      ? `/api/aluno/suporte/${idChamado}/mensagem-inicial`
+      : `/api/aluno/suporte/${idChamado}/mensagens/${idMensagem}`;
+
+    const resposta = await fetch(url, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        mensagem: novaMensagem.trim().slice(0, 2000)
+      })
+    });
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(dados.erro || "Não foi possível editar a mensagem.");
+    }
+
+    await abrirConversaAluno(idChamado);
+    await renderizarChamados();
+
+    alert("Mensagem editada com sucesso!");
+
+  } catch (erro) {
+    console.error("Erro ao editar mensagem:", erro);
+    alert(erro.message);
+  }
+});
+
+// Fechar conversa
+modalChatAluno.querySelectorAll("[data-fechar-chat-aluno]").forEach((botao) => {
+  botao.addEventListener("click", fecharConversaAluno);
+});
+
+modalChatAluno.addEventListener("click", (evento) => {
+  if (evento.target === modalChatAluno) {
+    fecharConversaAluno();
+  }
+});
+
+document.addEventListener("keydown", (evento) => {
+  if (
+    evento.key === "Escape" &&
+    modalChatAluno.classList.contains("ativo")
+  ) {
+    fecharConversaAluno();
+  }
+});
+
 const rotulosStatusChamado = {
   aberto: { texto: "Aberto", classe: "chamado-aberto" },
   respondido: { texto: "Respondido", classe: "chamado-respondido" },

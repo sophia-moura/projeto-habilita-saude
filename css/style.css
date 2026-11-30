@@ -127,8 +127,8 @@ body {
 }
 
 .grafico canvas {
-  width: 100% !important;
-  height: 100% !important;
+  width: 100%;
+  height: 100%;
 }
 
 .grafico svg {
@@ -591,7 +591,7 @@ body {
 .vazio {
   text-align: center;
   color: #777;
-  padding: 50px !important;
+  padding: 50px;
 }
 
 @media (max-width: 900px) {
@@ -1201,12 +1201,12 @@ body {
 }
 
 .menu-ativo {
-  color: #3e9c2d !important;
+  color: #3e9c2d;
   font-weight: 600;
 }
 
 .menu-ativo i {
-  color: #3e9c2d !important;
+  color: #3e9c2d;
 }
 
 .icons a i {
@@ -1214,7 +1214,7 @@ body {
 }
 
 .active-icon {
-  color: #3e9c2d !important;
+  color: #3e9c2d;
 }
 
 .foto-wrapper {
@@ -1811,7 +1811,7 @@ body {
 }
 
 #listaCursosDashboard .curso {
-  background: transparent !important;
+  background: transparent;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1832,7 +1832,7 @@ body {
 }
 
 #ultimosUsuarios .usuario {
-  background: transparent !important;
+  background: transparent;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2080,12 +2080,12 @@ body {
   }
 
   .sidebar{
-    position: fixed !important;
+    position: fixed;
     top: 0;
-    left: -280px !important;
+    left: -280px;
 
-    width: 280px !important;
-    height: 100vh !important;
+    width: 280px;
+    height: 100vh;
 
     background: linear-gradient(
       180deg,
@@ -2100,7 +2100,7 @@ body {
   }
 
   .sidebar.ativa{
-    left: 0 !important;
+    left: 0;
   }
 
   .main{
@@ -2216,7 +2216,7 @@ body {
   }
 
   .finance-grid{
-    grid-template-columns:1fr !important;
+    grid-template-columns:1fr;
   }
 
   .modal-content{
@@ -2235,15 +2235,15 @@ body {
   }
 
   .finance-bottom{
-    display:flex !important;
-    flex-direction:column !important;
+    display:flex;
+    flex-direction:column;
     gap:20px;
   }
 
   .historico-card,
   .pagamento-card{
-    width:100% !important;
-    min-width:0 !important;
+    width:100%;
+    min-width:0;
   }
 
   .card-metrica{
@@ -2516,7 +2516,7 @@ body {
 
   .finance-grid,
   .finance-bottom {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2977,16 +2977,16 @@ body {
     top: 18px;
     right: 18px;
 
-    width: 42px !important;
+    width: 42px;
     min-width: 42px;
-    height: 42px !important;
+    height: 42px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 0 !important;
-    border-radius: 50% !important;
+    padding: 0;
+    border-radius: 50%;
 
     font-size: 22px;
     background: #263750;
@@ -3062,10 +3062,10 @@ body {
 }
 
 #mensagensTicket .mensagem-acoes button {
-    width: auto !important;
-    height: auto !important;
+    width: auto;
+    height: auto;
 
-    padding: 5px 9px !important;
+    padding: 5px 9px;
 
     display: flex;
     align-items: center;
@@ -3224,4 +3224,1029 @@ body {
 
 .card-chamados-alunos .ticket-card {
     border-radius: 16px;
+}
+
+#modalChat {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(3, 8, 20, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+#modalChat.ativo {
+    display: flex;
+}
+
+#modalChat *,
+#modalChat *::before,
+#modalChat *::after {
+    box-sizing: border-box;
+}
+
+#modalChat .modal-content {
+    position: relative;
+    width: min(94vw, 1350px);
+    height: min(88vh, 850px);
+    max-width: 1350px;
+    max-height: 850px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 35px 25px;
+    margin: 0;
+    background: #151f35;
+    border: 1px solid #293953;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+#modalChat .modal-content h2 {
+    color: #f1f5fc;
+    font-size: 29px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    padding-right: 50px;
+}
+
+#modalChat [data-fechar-modal] {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: #263957;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#modalChat [data-fechar-modal]:hover {
+    background: #354d70;
+}
+
+#mensagensTicket {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    margin: 0 0 18px;
+    background: #1b2948;
+    border: 1px solid #293c5c;
+    border-radius: 15px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #405b83 transparent;
+}
+
+#mensagensTicket::-webkit-scrollbar {
+    width: 6px;
+}
+
+#mensagensTicket::-webkit-scrollbar-thumb {
+    background: #405b83;
+    border-radius: 10px;
+}
+
+#mensagensTicket .mensagem {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 76%;
+    min-width: 280px;
+    padding: 17px 20px;
+    margin: 0;
+    border-radius: 13px;
+    box-shadow: none;
+}
+
+#mensagensTicket .mensagem.usuario {
+    align-self: flex-start;
+    margin-right: auto;
+    background: #293e62;
+    border: 1px solid #354e75;
+    border-top-left-radius: 5px;
+}
+
+#mensagensTicket .mensagem.suporte {
+    align-self: flex-end;
+    margin-left: auto;
+    background: #263550;
+    border: 1px solid #354968;
+    border-top-right-radius: 5px;
+}
+
+#mensagensTicket .mensagem-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+#mensagensTicket .mensagem-cabecalho strong {
+    color: #e6edfa;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#mensagensTicket .mensagem-cabecalho span {
+    color: #9cacc7;
+    font-size: 12px;
+}
+
+#mensagensTicket .mensagem-texto {
+    color: #e5ebf7;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensTicket .mensagem-acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+#mensagensTicket .mensagem-acoes button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    padding: 5px 8px;
+    margin: 0;
+    background: transparent;
+    border: none;
+    color: #69aaff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#mensagensTicket .mensagem-acoes button:hover {
+    color: #a8ceff;
+    background: rgba(96, 165, 250, 0.10);
+    border-radius: 5px;
+}
+
+#modalChat .enviar-mensagem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#modalChat .enviar-mensagem input {
+    flex: 1;
+    min-width: 0;
+    height: 58px;
+    margin: 0;
+    padding: 0 18px;
+    background: #151f35;
+    border: 1px solid #30415f;
+    border-radius: 9px;
+    color: #f1f5fc;
+    font-size: 15px;
+    outline: none;
+}
+
+#modalChat .enviar-mensagem input::placeholder {
+    color: #91a1bb;
+}
+
+#modalChat .enviar-mensagem input:focus {
+    border-color: #2676e8;
+    box-shadow: 0 0 0 2px rgba(38, 118, 232, 0.12);
+}
+
+#modalChat .enviar-mensagem button {
+    flex-shrink: 0;
+    width: 135px;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    background: #0861d5;
+    border: none;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#modalChat .enviar-mensagem button:hover:not(:disabled) {
+    background: #1478f5;
+}
+
+#modalChat button:disabled,
+#modalChat input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    #modalChat {
+        padding: 8px;
+    }
+
+    #modalChat .modal-content {
+        width: 96vw;
+        height: 92vh;
+        padding: 22px 15px 16px;
+        border-radius: 13px;
+    }
+
+    #modalChat .modal-content h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    #mensagensTicket {
+        padding: 15px 10px;
+        gap: 12px;
+    }
+
+    #mensagensTicket .mensagem {
+        max-width: 90%;
+        min-width: 0;
+        padding: 13px 15px;
+    }
+
+    #mensagensTicket .mensagem-texto {
+        font-size: 14px;
+    }
+
+    #modalChat .enviar-mensagem {
+        gap: 8px;
+    }
+
+    #modalChat .enviar-mensagem input,
+    #modalChat .enviar-mensagem button {
+        height: 50px;
+    }
+
+    #modalChat .enviar-mensagem button {
+        width: 95px;
+        font-size: 14px;
+    }
+}
+
+#modalChat .modal-content {
+    height: 92vh;
+    max-height: 920px;
+    padding: 28px 32px 24px;
+}
+
+#mensagensTicket {
+    flex: 1;
+    min-height: 0;
+    padding: 25px 30px;
+    gap: 22px;
+    margin-bottom: 16px;
+    background: #1b2948;
+    border-radius: 14px;
+}
+
+#mensagensTicket .mensagem {
+    width: fit-content;
+    max-width: 68%;
+    min-width: 300px;
+    padding: 17px 20px;
+    margin: 0;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#mensagensTicket .mensagem.usuario {
+    align-self: flex-start;
+    margin-right: auto;
+    border-top-left-radius: 4px;
+}
+
+#mensagensTicket .mensagem.suporte {
+    align-self: flex-end;
+    margin-left: auto;
+    border-top-right-radius: 4px;
+}
+
+#mensagensTicket .mensagem-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(180, 200, 230, 0.12);
+}
+
+#mensagensTicket .mensagem-cabecalho strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #eaf1ff;
+}
+
+#mensagensTicket .mensagem-cabecalho span {
+    font-size: 12px;
+    color: #a4b4ce;
+}
+
+#mensagensTicket .mensagem-texto {
+    width: 100%;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: left;
+    color: #e8eef9;
+    overflow-wrap: anywhere;
+}
+
+#mensagensTicket .mensagem-acoes {
+    margin-top: 3px;
+}
+
+#mensagensTicket .mensagem.suporte {
+    background: #263550;
+    border: 1px solid #3a506f;
+}
+
+#mensagensTicket .mensagem.usuario {
+    background: #293e62;
+    border: 1px solid #3b5680;
+}
+
+#modalChat .enviar-mensagem {
+    gap: 12px;
+}
+
+#modalChat .enviar-mensagem input {
+    height: 58px;
+}
+
+#modalChat .enviar-mensagem button {
+    width: 135px;
+    height: 58px;
+}
+
+@media (max-width: 768px) {
+    #modalChat .modal-content {
+        height: 94vh;
+        padding: 20px 14px;
+    }
+
+    #mensagensTicket {
+        padding: 15px 10px;
+    }
+
+    #mensagensTicket .mensagem {
+        max-width: 90%;
+        min-width: 0;
+        padding: 13px 14px;
+    }
+
+    #mensagensTicket .mensagem-cabecalho {
+        gap: 6px;
+    }
+}
+
+#mensagensTicket .mensagem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+#mensagensTicket .mensagem-cabecalho {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 12px;
+    margin: 0 0 10px;
+}
+
+#mensagensTicket .mensagem-cabecalho strong {
+    display: inline-block;
+    text-align: left;
+    margin: 0;
+}
+
+#mensagensTicket .mensagem-cabecalho span {
+    display: inline-block;
+    text-align: left;
+    margin: 0;
+}
+
+#mensagensTicket .mensagem-cabecalho {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(180, 200, 230, 0.12);
+}
+
+#mensagensTicket .mensagem-texto {
+    display: block;
+    width: 100%;
+    text-align: left;
+    align-self: flex-start;
+    margin: 0;
+    line-height: 1.6;
+}
+
+#mensagensTicket .mensagem-acoes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+#mensagensTicket {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 20px;
+
+    flex: 1;
+    min-height: 0;
+
+    padding: 22px 25px;
+    overflow-y: auto;
+}
+
+#mensagensTicket .mensagem {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    width: fit-content;
+    max-width: 72%;
+    min-width: 340px;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 16px 19px;
+    margin: 0;
+
+    gap: 0;
+
+    text-align: left;
+    border-radius: 13px;
+}
+
+#mensagensTicket .mensagem.usuario {
+    align-self: flex-start;
+    margin-right: auto;
+
+    background: #293e62;
+    border: 1px solid #3b5680;
+    border-top-left-radius: 4px;
+}
+
+#mensagensTicket .mensagem.suporte {
+    align-self: flex-end;
+    margin-left: auto;
+
+    background: #263550;
+    border: 1px solid #3a506f;
+    border-top-right-radius: 4px;
+}
+
+#mensagensTicket .mensagem .mensagem-cabecalho {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 0 0 13px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(180, 200, 230, 0.15);
+}
+
+#mensagensTicket .mensagem .mensagem-cabecalho strong {
+    flex: 1;
+    min-width: 0;
+
+    display: block;
+
+    color: #eaf1ff;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-align: left;
+}
+
+#mensagensTicket .mensagem .mensagem-cabecalho span {
+    flex-shrink: 0;
+
+    display: block;
+
+    margin-left: auto;
+
+    color: #a4b4ce;
+    font-size: 12px;
+    font-weight: 400;
+
+    text-align: right;
+    white-space: nowrap;
+}
+
+#mensagensTicket .mensagem .mensagem-texto {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    align-self: stretch;
+
+    margin: 0;
+    padding: 0;
+
+    color: #e8eef9;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    text-align: left;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensTicket .mensagem .mensagem-acoes {
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+#mensagensTicket .mensagem .mensagem-acoes button {
+    width: auto;
+    height: auto;
+
+    padding: 5px 8px;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #69aaff;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    #mensagensTicket {
+        padding: 14px 10px;
+    }
+
+    #mensagensTicket .mensagem {
+        max-width: 90%;
+        min-width: 0;
+        padding: 13px;
+    }
+
+    #mensagensTicket .mensagem .mensagem-cabecalho {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    #mensagensTicket .mensagem .mensagem-cabecalho span {
+        font-size: 11px;
+    }
+}
+
+#mensagensTicket .mensagem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+
+    padding: 16px 20px;
+    gap: 0;
+
+    box-sizing: border-box;
+}
+
+#mensagensTicket .mensagem > .mensagem-cabecalho {
+    position: static;
+    width: 100%;
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(180, 200, 230, 0.15);
+}
+
+#mensagensTicket .mensagem > .mensagem-texto {
+    position: static;
+    inset: auto;
+
+    display: block;
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    transform: none;
+    float: none;
+
+    text-align: left;
+    align-self: stretch;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensTicket .mensagem > .mensagem-acoes {
+    position: static;
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+
+    margin: 10px 0 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: flex-end;
+}
+
+#mensagensTicket .mensagem.usuario,
+#mensagensTicket .mensagem.suporte {
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+#mensagensTicket {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+}
+
+#mensagensTicket .mensagem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+
+    width: 76%;
+    max-width: 850px;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 16px 20px;
+    margin: 0;
+
+    box-sizing: border-box;
+
+    gap: 0;
+    overflow: visible;
+
+    text-align: left;
+}
+
+#mensagensTicket .mensagem.usuario {
+    align-self: flex-start;
+    margin-right: auto;
+
+    background: #293e62;
+    border: 1px solid #3b5680;
+    border-radius: 13px 13px 13px 4px;
+}
+
+#mensagensTicket .mensagem.suporte {
+    align-self: flex-end;
+    margin-left: auto;
+
+    background: #263550;
+    border: 1px solid #3a506f;
+    border-radius: 13px 13px 4px 13px;
+}
+
+#mensagensTicket .mensagem-cabecalho {
+    grid-column: 1;
+    grid-row: 1;
+
+    display: flex;
+    width: 100%;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(180, 200, 230, .15);
+}
+
+#mensagensTicket .mensagem-cabecalho strong {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    text-align: left;
+    font-size: 14px;
+}
+
+#mensagensTicket .mensagem-cabecalho span {
+    flex: 0 0 auto;
+    margin-left: auto;
+
+    white-space: nowrap;
+    text-align: right;
+
+    font-size: 12px;
+}
+
+#mensagensTicket .mensagem-texto {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    transform: none;
+    float: none;
+
+    text-align: left;
+    justify-self: stretch;
+
+    color: #e8eef9;
+    font-size: 15px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensTicket .mensagem-acoes {
+    grid-column: 1;
+    grid-row: 3;
+
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 768px) {
+    #mensagensTicket .mensagem {
+        width: 90%;
+        max-width: 90%;
+        padding: 13px;
+    }
+
+    #mensagensTicket .mensagem-cabecalho {
+        flex-wrap: wrap;
+    }
+}
+
+#mensagensTicket {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#mensagensTicket .mensagem {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    position: relative;
+
+    width: 76%;
+    max-width: 850px;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+    flex: 0 0 auto;
+
+    margin: 0;
+    padding: 16px 20px;
+
+    gap: 0;
+    overflow: visible;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+#mensagensTicket .mensagem.usuario {
+    align-self: flex-start;
+    margin-right: auto;
+    margin-left: 0;
+
+    background: #293e62;
+    border: 1px solid #3b5680;
+    border-radius: 13px 13px 13px 4px;
+}
+
+#mensagensTicket .mensagem.suporte {
+    align-self: flex-end;
+    margin-left: auto;
+    margin-right: 0;
+
+    background: #263550;
+    border: 1px solid #3a506f;
+    border-radius: 13px 13px 4px 13px;
+}
+
+#mensagensTicket .mensagem > .mensagem-cabecalho {
+    position: static;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+
+    gap: 12px;
+
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(180, 200, 230, 0.15);
+}
+
+#mensagensTicket .mensagem > .mensagem-cabecalho strong {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    color: #eaf1ff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+}
+
+#mensagensTicket .mensagem > .mensagem-cabecalho span {
+    flex: 0 0 auto;
+
+    margin-left: auto;
+
+    color: #a4b4ce;
+    font-size: 12px;
+
+    white-space: nowrap;
+    text-align: right;
+}
+
+#mensagensTicket .mensagem > .mensagem-texto {
+    position: static;
+
+    display: block;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    transform: none;
+    float: none;
+
+    align-self: stretch;
+
+    color: #e8eef9;
+    font-size: 15px;
+    line-height: 1.6;
+
+    text-align: left;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensTicket .mensagem > .mensagem-acoes {
+    position: static;
+
+    display: flex;
+    justify-content: flex-end;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+#mensagensTicket .mensagem-acoes button {
+    width: auto;
+    height: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    margin: 0;
+    padding: 5px 8px;
+
+    background: transparent;
+    border: none;
+
+    color: #69aaff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#mensagensTicket .mensagem-acoes button:hover {
+    color: #a8ceff;
+}
+
+@media (max-width: 768px) {
+    #mensagensTicket .mensagem {
+        width: 90%;
+        max-width: 90%;
+        min-width: 0;
+        padding: 13px;
+    }
+
+    #mensagensTicket .mensagem > .mensagem-cabecalho {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    #mensagensTicket .mensagem > .mensagem-cabecalho span {
+        font-size: 11px;
+    }
 }

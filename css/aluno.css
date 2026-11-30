@@ -62,11 +62,11 @@ body {
 
 .menu-ativo {
   background: rgba(255, 255, 255, 0.12);
-  color: #3e9c2d !important;
+  color: #3e9c2d;
 }
 
 .menu-ativo i {
-  color: #3e9c2d !important;
+  color: #3e9c2d;
 }
 
 .perfil {
@@ -1279,7 +1279,7 @@ body {
   background: #fee2e2;
   border: 1px solid #fecaca;
   width: 42px;
-  padding: 9px !important;
+  padding: 9px;
 }
 
 .chamado-acoes button:hover {
@@ -1296,7 +1296,7 @@ body {
   }
 
   .btn-excluir-chamado {
-    flex: 0 0 42px !important;
+    flex: 0 0 42px;
   }
 }
 
@@ -1517,7 +1517,7 @@ body {
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: -70px !important;
+    margin-top: -70px;
 }
 
 .chamado-acoes button {
@@ -1545,7 +1545,7 @@ body {
 .btn-excluir-chamado {
     width: 52px;
     min-width: 52px;
-    padding: 9px !important;
+    padding: 9px;
 }
 
 .btn-editar-chamado {
@@ -1821,4 +1821,617 @@ body {
 .chamado-acoes .btn-editar-chamado i,
 .chamado-acoes .btn-excluir-chamado i {
     font-size: 13.3333px;
+}
+
+#modalChatAluno {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    background: rgba(3, 8, 20, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+#modalChatAluno.ativo {
+    display: flex;
+}
+
+#modalChatAluno *,
+#modalChatAluno *::before,
+#modalChatAluno *::after {
+    box-sizing: border-box;
+}
+
+#modalChatAluno .modal-content {
+    position: relative;
+
+    width: min(94vw, 1350px);
+    max-width: 1350px;
+
+    height: 92vh;
+    max-height: 920px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 32px 24px;
+    margin: 0;
+
+    background: #151f35;
+    border: 1px solid #293953;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+#modalChatAluno .modal-content h2 {
+    color: #f1f5fc;
+
+    font-size: 29px;
+    font-weight: 700;
+
+    text-align: left;
+
+    margin: 0 55px 20px 0;
+    padding-right: 50px;
+}
+
+#modalChatAluno .modal-fechar {
+    position: absolute;
+
+    top: 17px;
+    right: 20px;
+
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: #263957;
+    color: #fff;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#modalChatAluno .modal-fechar:hover {
+    background: #354d70;
+}
+
+#mensagensChamadoAluno {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 18px;
+
+    padding: 22px 25px;
+    margin: 0 0 18px;
+
+    background: #1b2948;
+    border: 1px solid #293c5c;
+    border-radius: 15px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #405b83 transparent;
+}
+
+#mensagensChamadoAluno::-webkit-scrollbar {
+    width: 6px;
+}
+
+#mensagensChamadoAluno::-webkit-scrollbar-thumb {
+    background: #405b83;
+    border-radius: 10px;
+}
+
+#mensagensChamadoAluno .mensagem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+
+    align-items: stretch;
+    justify-content: start;
+
+    position: relative;
+
+    width: 76%;
+    max-width: 850px;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 16px 20px;
+    margin: 0;
+
+    gap: 0;
+    overflow: visible;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+#mensagensChamadoAluno .mensagem.usuario {
+    align-self: end;
+    margin-left: auto;
+    margin-right: 0;
+
+    background: #293e62;
+    border: 1px solid #3b5680;
+
+    border-radius: 13px 13px 4px 13px;
+}
+
+#mensagensChamadoAluno .mensagem.suporte {
+    align-self: start;
+    margin-right: auto;
+    margin-left: 0;
+
+    background: #263550;
+    border: 1px solid #3a506f;
+
+    border-radius: 13px 13px 13px 4px;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-cabecalho {
+    grid-column: 1;
+    grid-row: 1;
+
+    position: static;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: auto;
+
+    gap: 12px;
+
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(180, 200, 230, 0.15);
+}
+
+#mensagensChamadoAluno .mensagem-cabecalho strong {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    display: block;
+
+    color: #eaf1ff;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-align: left;
+}
+
+#mensagensChamadoAluno .mensagem-cabecalho span {
+    flex: 0 0 auto;
+    flex-shrink: 0;
+
+    display: block;
+    margin-left: auto;
+
+    color: #a4b4ce;
+    font-size: 12px;
+    font-weight: 400;
+
+    text-align: right;
+    white-space: nowrap;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-texto {
+    grid-column: 1;
+    grid-row: 2;
+
+    position: static;
+    inset: auto;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    align-self: stretch;
+
+    margin: 0;
+    padding: 0;
+
+    transform: none;
+    float: none;
+
+    color: #e8eef9;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    text-align: left;
+    justify-self: stretch;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-acoes {
+    grid-column: 1;
+    grid-row: 3;
+
+    position: static;
+
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+    height: auto;
+
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+#mensagensChamadoAluno .mensagem-acoes button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: auto;
+    height: auto;
+
+    padding: 5px 8px;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #69aaff;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+#mensagensChamadoAluno .mensagem-acoes button:hover {
+    color: #a8ceff;
+    background: rgba(96, 165, 250, 0.10);
+    border-radius: 5px;
+}
+
+#modalChatAluno .enviar-mensagem {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+#modalChatAluno .enviar-mensagem input {
+    flex: 1;
+    min-width: 0;
+
+    width: auto;
+    height: 58px;
+
+    margin: 0;
+    padding: 0 18px;
+
+    background: #151f35;
+    border: 1px solid #30415f;
+    border-radius: 9px;
+
+    color: #f1f5fc;
+    font-size: 15px;
+
+    outline: none;
+}
+
+#modalChatAluno .enviar-mensagem input::placeholder {
+    color: #91a1bb;
+}
+
+#modalChatAluno .enviar-mensagem input:focus {
+    border-color: #2676e8;
+    box-shadow: 0 0 0 2px rgba(38, 118, 232, 0.12);
+}
+
+#modalChatAluno .enviar-mensagem button {
+    flex-shrink: 0;
+
+    width: 135px;
+    height: 58px;
+
+    margin: 0;
+    padding: 0;
+
+    background: #0861d5;
+    border: none;
+    border-radius: 9px;
+
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#modalChatAluno .enviar-mensagem button:hover:not(:disabled) {
+    background: #1478f5;
+}
+
+/* Elementos desabilitados */
+#modalChatAluno button:disabled,
+#modalChatAluno input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    #modalChatAluno {
+        padding: 8px;
+    }
+
+    #modalChatAluno .modal-content {
+        width: 96vw;
+        height: 94vh;
+        padding: 20px 14px;
+    }
+
+    #modalChatAluno .modal-content h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    #mensagensChamadoAluno {
+        padding: 14px 10px;
+        gap: 12px;
+    }
+
+    #mensagensChamadoAluno .mensagem {
+        width: 90%;
+        max-width: 90%;
+        min-width: 0;
+        padding: 13px;
+    }
+
+    #mensagensChamadoAluno .mensagem-cabecalho {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    #mensagensChamadoAluno .mensagem-cabecalho span {
+        font-size: 11px;
+    }
+
+    #modalChatAluno .enviar-mensagem {
+        gap: 8px;
+    }
+
+    #modalChatAluno .enviar-mensagem input,
+    #modalChatAluno .enviar-mensagem button {
+        height: 50px;
+    }
+
+    #modalChatAluno .enviar-mensagem button {
+        width: 95px;
+        font-size: 14px;
+    }
+}
+
+#mensagensChamadoAluno {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#mensagensChamadoAluno .mensagem {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    position: relative;
+
+    width: 76%;
+    max-width: 850px;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+    flex: 0 0 auto;
+
+    margin: 0;
+    padding: 16px 20px;
+
+    gap: 0;
+    overflow: visible;
+
+    box-sizing: border-box;
+    text-align: left;
+}
+
+#mensagensChamadoAluno .mensagem.suporte {
+    align-self: flex-start;
+    margin-right: auto;
+    margin-left: 0;
+
+    background: #263550;
+    border: 1px solid #3a506f;
+    border-radius: 13px 13px 13px 4px;
+}
+
+#mensagensChamadoAluno .mensagem.usuario {
+    align-self: flex-end;
+    margin-left: auto;
+    margin-right: 0;
+
+    background: #293e62;
+    border: 1px solid #3b5680;
+    border-radius: 13px 13px 4px 13px;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-cabecalho {
+    position: static;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+
+    gap: 12px;
+
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(180, 200, 230, 0.15);
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-cabecalho strong {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    color: #eaf1ff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-cabecalho span {
+    flex: 0 0 auto;
+
+    margin-left: auto;
+
+    color: #a4b4ce;
+    font-size: 12px;
+
+    white-space: nowrap;
+    text-align: right;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-texto {
+    position: static;
+
+    display: block;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    transform: none;
+    float: none;
+
+    align-self: stretch;
+
+    color: #e8eef9;
+    font-size: 15px;
+    line-height: 1.6;
+
+    text-align: left;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#mensagensChamadoAluno .mensagem > .mensagem-acoes {
+    position: static;
+
+    display: flex;
+    justify-content: flex-end;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: auto;
+
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+#mensagensChamadoAluno .mensagem-acoes button {
+    width: auto;
+    height: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    margin: 0;
+    padding: 5px 8px;
+
+    background: transparent;
+    border: none;
+
+    color: #69aaff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#mensagensChamadoAluno .mensagem-acoes button:hover {
+    color: #a8ceff;
+}
+
+@media (max-width: 768px) {
+    #mensagensChamadoAluno .mensagem {
+        width: 90%;
+        max-width: 90%;
+        min-width: 0;
+        padding: 13px;
+    }
+
+    #mensagensChamadoAluno .mensagem > .mensagem-cabecalho {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    #mensagensChamadoAluno .mensagem > .mensagem-cabecalho span {
+        font-size: 11px;
+    }
 }

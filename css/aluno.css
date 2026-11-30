@@ -1152,9 +1152,9 @@ body {
 }
 
 .chamado-item {
-  border: 1px solid #f7f9fa;
-  border-radius: 8px;
-  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 22px;
   background: #f8fafc;
 }
 
@@ -1164,11 +1164,11 @@ body {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
 }
 
 .chamado-topo strong {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .protocolo {
@@ -1178,9 +1178,9 @@ body {
 }
 
 .status-chamado {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -1192,32 +1192,112 @@ body {
 
 .chamado-respondido {
   background: #dcfce7;
-  color: #3e9c2d;
+  color: #25852b;
 }
 
 .chamado-encerrado {
-  background: #f3f4f6;
-  color: #718096;
+  background: #e5e7eb;
+  color: #64748b;
 }
 
-.chamado-mensagem {
+.chamado-ultima-mensagem {
+  margin-bottom: 16px;
+}
+
+.chamado-ultima-mensagem strong {
+  display: block;
   font-size: 13px;
-  color: #4a5568;
+  color: #718096;
+  margin-bottom: 6px;
+}
+
+.chamado-ultima-mensagem p {
+  font-size: 15px;
+  color: #334155;
   line-height: 1.5;
-  margin-bottom: 10px;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .chamado-rodape {
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 13px;
   color: #718096;
 }
 
 .chamado-rodape i {
   margin-right: 5px;
   color: #0055c3;
+}
+
+.chamado-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.chamado-acoes button {
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: 0.2s;
+}
+
+.btn-resolver-chamado {
+  color: #25852b;
+  background: #dcfce7;
+  border: 1px solid #86d39a;
+}
+
+.btn-editar-chamado {
+  color: #0055c3;
+  background: #e8f1ff;
+  border: 1px solid #b7d1f7;
+}
+
+.btn-abrir-chamado {
+  color: white;
+  background: #0055c3;
+  border: 1px solid #0055c3;
+  min-width: 95px;
+}
+
+.btn-excluir-chamado {
+  color: #ef4444;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  width: 42px;
+  padding: 9px !important;
+}
+
+.chamado-acoes button:hover {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 600px) {
+  .chamado-acoes {
+    justify-content: stretch;
+  }
+
+  .chamado-acoes button {
+    flex: 1;
+  }
+
+  .btn-excluir-chamado {
+    flex: 0 0 42px !important;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -1356,7 +1436,6 @@ body {
   }
 }
 
-/* Botão de curso já matriculado */
 .btn-curso.matriculado,
 .btn-curso.matriculado:hover {
   background: #26344d;
@@ -1366,7 +1445,380 @@ body {
   opacity: 0.85;
 }
 
-/* Remove animação de clique */
 .btn-curso.matriculado:active {
   transform: none;
+}
+
+.chamado-status-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chamado-status-acoes .btn-resolver-chamado {
+  min-height: 42px;
+  padding: 9px 15px;
+}
+
+.chamado-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.chamado-acoes .btn-abrir-chamado {
+  min-width: 110px;
+  min-height: 42px;
+}
+
+.chamado-acoes .btn-acao-icone {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.chamado-acoes .btn-excluir-chamado {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+}
+
+.chamado-rodape {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 26px;
+    row-gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #718096;
+}
+
+.chamado-rodape i {
+    margin-right: 5px;
+    color: #0055c3;
+}
+
+/* BOTÕES DO CHAMADO */
+.chamado-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: -70px !important;
+}
+
+.chamado-acoes button {
+    min-height: 52px;
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: 0.2s;
+}
+
+.btn-abrir-chamado {
+    min-width: 100px;
+    color: white;
+    background: #0055c3;
+    border: 1px solid #0055c3;
+}
+
+.btn-editar-chamado,
+.btn-excluir-chamado {
+    width: 52px;
+    min-width: 52px;
+    padding: 9px !important;
+}
+
+.btn-editar-chamado {
+    color: #75aaff;
+    background: #24334f;
+    border: 1px solid #24334f;
+}
+
+.btn-excluir-chamado {
+    color: #ff7777;
+    background: #24334f;
+    border: 1px solid #24334f;
+}
+
+.chamado-item {
+    background: #131e31;
+    border: 1px solid #263750;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: none;
+}
+
+.chamado-topo strong {
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+.protocolo {
+    color: #94a3b8;
+}
+
+.chamado-ultima-mensagem strong {
+    color: #94a3b8;
+}
+
+.chamado-ultima-mensagem p {
+    color: #e2e8f0;
+}
+
+.status-chamado.chamado-aberto {
+    background: #1e3558;
+    color: #75aaff;
+    border: 1px solid #31588a;
+}
+
+.status-chamado.chamado-respondido {
+    background: #493a1d;
+    color: #fbbf24;
+    border: 1px solid #92712b;
+}
+
+.status-chamado.chamado-encerrado {
+    background: #173d2a;
+    color: #39c45b;
+    border: 1px solid #279b45;
+}
+
+.btn-resolver-chamado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  min-height: 42px;
+  border: 1px solid #279b45;
+  border-radius: 8px;
+  background: rgba(39, 155, 69, 0.12);
+  color: #39c45b;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-resolver-chamado:hover {
+  background: rgba(39, 155, 69, 0.22);
+}
+
+.btn-resolver-chamado:hover {
+    background: rgba(39, 155, 69, 0.22);
+}
+
+.chamado-rodape {
+    color: #94a3b8;
+    gap: 26px;
+}
+
+.chamado-rodape i {
+    color: #60a5fa;
+    font-size: 16px;
+}
+
+.chamado-acoes {
+    gap: 10px;
+}
+
+.chamado-acoes .btn-abrir-chamado {
+    width: 150px;
+    min-width: 100px;
+    height: 52px;
+    background: #0758bd;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+}
+
+.chamado-acoes .btn-editar-chamado,
+.chamado-acoes .btn-excluir-chamado {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 9px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.chamado-acoes .btn-editar-chamado {
+    background: #24334f;
+    color: #75aaff;
+}
+
+.chamado-acoes .btn-excluir-chamado {
+    background: #24334f;
+    color: #ff7777;
+}
+
+.status-chamado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chamado-aberto {
+  background: #1e3558;
+  color: #75aaff;
+  border-color: #31588a;
+}
+
+.chamado-respondido {
+  background: #493a1d;
+  color: #fbbf24;
+  border-color: #92712b;
+}
+
+.chamado-encerrado {
+  background: #173d2a;
+  color: #39c45b;
+  border-color: #279b45;
+}
+
+.chamado-acoes .btn-abrir-chamado {
+  width: 100px;
+  min-width: 100px;
+  height: 52px;
+  min-height: 52px;
+  border-radius: 9px;
+}
+
+.chamado-acoes .btn-editar-chamado,
+.chamado-acoes .btn-excluir-chamado {
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.chamado-acoes .btn-acao-icone i,
+.chamado-acoes .btn-excluir-chamado i {
+  font-size: 20px;
+}
+
+.chamado-status-acoes .btn-resolver-chamado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid #279b45;
+  border-radius: 8px;
+  background: rgba(39, 155, 69, 0.12);
+  color: #39c45b;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chamado-acoes .btn-acao-icone i,
+.chamado-acoes .btn-excluir-chamado i {
+  font-size: 16px;
+}
+
+.chamado-acoes .btn-editar-chamado,
+.chamado-acoes .btn-excluir-chamado {
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.chamado-status-acoes .btn-resolver-chamado {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+    min-height: 42px;
+
+    border: 1px solid #279b45;
+    border-radius: 8px;
+
+    background: rgba(39, 155, 69, 0.12);
+    color: #39c45b;
+
+    font-family: inherit;
+    font-size: 13.3333px;
+    font-weight: 600;
+    line-height: normal;
+
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.chamado-status-acoes .btn-resolver-chamado:hover {
+    background: rgba(39, 155, 69, 0.22);
+}
+
+.chamado-acoes .btn-editar-chamado,
+.chamado-acoes .btn-excluir-chamado {
+    width: 52px;
+    min-width: 52px;
+    height: 52px;
+    min-height: 52px;
+
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13.3333px;
+    font-weight: 400;
+}
+
+.chamado-acoes .btn-editar-chamado i,
+.chamado-acoes .btn-excluir-chamado i {
+    font-size: 13.3333px;
 }

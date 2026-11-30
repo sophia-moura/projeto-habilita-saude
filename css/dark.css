@@ -394,6 +394,10 @@ html[data-theme="dark"] {
 :where(html[data-theme="dark"]) .ticket-card {
   background: var(--hs-card);
 }
+:where(html[data-theme="dark"]) .card-chamados-alunos .ticket-card {
+  background: var(--hs-superficie-2);
+  border-color: var(--hs-borda);
+}
 :where(html[data-theme="dark"]) .ticket-esquerda {
   background: var(--hs-borda);
 }

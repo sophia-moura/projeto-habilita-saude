@@ -2411,8 +2411,6 @@ body {
   visibility:visible;
 }
 
-
-/* Cursos na tela inicial do professor */
 #listaCursosDashboard .curso {
   display: grid;
   grid-template-columns: 75px minmax(0, 1fr);
@@ -2445,7 +2443,6 @@ body {
   font-size: 13px;
   color: #9caec5;
 }
-/* ===== AJUSTE DE LAYOUT - FINANÇAS ===== */
 
 .main,
 .content {
@@ -2506,14 +2503,12 @@ body {
   overflow-x: auto;
 }
 
-/* Telas intermediárias */
 @media (max-width: 1100px) {
   .metricas-financeiras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Celulares */
 @media (max-width: 768px) {
   .metricas-financeiras {
     grid-template-columns: minmax(0, 1fr);
@@ -2746,4 +2741,487 @@ body {
     padding: 16px;
     gap: 14px;
   }
+}
+
+.ticket-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.ticket-centro {
+    flex: 1;
+    min-width: 0;
+}
+
+.ticket-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ticket-topo h3 {
+    margin: 0;
+}
+
+.ticket-status-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-resolver {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #279b45;
+    border-radius: 8px;
+    background: rgba(39, 155, 69, 0.12);
+    color: #39c45b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-resolver:hover {
+    background: rgba(39, 155, 69, 0.22);
+}
+
+.ticket-ultima-mensagem {
+    margin-top: 12px;
+    color: var(--hs-corpo);
+    min-width: 0;
+}
+
+.ticket-ultima-mensagem strong {
+    font-size: 13px;
+    color: var(--hs-legenda);
+}
+
+.ticket-ultima-mensagem p {
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.ticket-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.ticket-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.ticket-acoes .btn-abrir {
+    margin: 0;
+    width: 100px;
+    min-width: 100px;
+    height: 52px;
+    border-radius: 9px;
+}
+
+.ticket-acoes .btn-editar,
+.ticket-acoes .btn-excluir {
+    width: 52px;
+    min-width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.ticket-acoes .btn-editar {
+    background: #24334f;
+    color: #75aaff;
+}
+
+.ticket-acoes .btn-excluir {
+    background: #24334f;
+    color: #ff7777;
+}
+
+.ticket-acoes button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+    .ticket-card {
+        flex-wrap: wrap;
+    }
+
+    .ticket-centro {
+        flex-basis: calc(100% - 80px);
+    }
+
+    .ticket-acoes {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 500px) {
+    .ticket-status-acoes {
+        width: 100%;
+    }
+
+    .ticket-acoes .btn-abrir {
+        flex: 1;
+    }
+}
+
+.ticket-topo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.ticket-topo h3 {
+    margin: 0;
+}
+
+.ticket-status-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ticket-status-acoes .status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-width: 0;
+    height: auto;
+
+    padding: 7px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ticket-status-acoes .status.aberto {
+    background: #1e3558;
+    color: #75aaff;
+    border-color: #31588a;
+}
+
+.ticket-status-acoes .status.andamento {
+    background: #493a1d;
+    color: #fbbf24;
+    border-color: #92712b;
+}
+
+.ticket-status-acoes .status.resolvido {
+    background: #173d2a;
+    color: #39c45b;
+    border-color: #279b45;
+}
+
+.ticket-status-acoes .btn-resolver {
+    min-height: 42px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .ticket-topo {
+        align-items: flex-start;
+    }
+
+    .ticket-status-acoes {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+#modalChat .modal-content {
+    position: relative;
+    width: 900px;
+    max-width: 95%;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+#modalChat .modal-content h2 {
+    text-align: left;
+    margin: 0 55px 24px 0;
+    font-size: 28px;
+}
+
+#modalChat [data-fechar-modal] {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    width: 42px !important;
+    min-width: 42px;
+    height: 42px !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 !important;
+    border-radius: 50% !important;
+
+    font-size: 22px;
+    background: #263750;
+    color: white;
+
+    cursor: pointer;
+}
+
+#modalChat [data-fechar-modal]:hover {
+    background: #344967;
+}
+
+#mensagensTicket {
+    height: 420px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+}
+
+#mensagensTicket .mensagem {
+    width: fit-content;
+    max-width: 78%;
+
+    padding: 14px 18px;
+    border-radius: 14px;
+
+    margin: 0;
+}
+
+#mensagensTicket .mensagem.usuario {
+    align-self: flex-start;
+    margin-right: auto;
+}
+
+#mensagensTicket .mensagem.suporte {
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.mensagem-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.mensagem-cabecalho span {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.mensagem-texto {
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+#mensagensTicket .mensagem-acoes button {
+    width: auto !important;
+    height: auto !important;
+
+    padding: 5px 9px !important;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    background: transparent;
+    color: #60a5fa;
+
+    font-size: 12px;
+    border: none;
+    cursor: pointer;
+}
+
+#mensagensTicket .mensagem-acoes button:hover {
+    color: #93c5fd;
+}
+
+.ticket-card {
+    display: block;
+    background: var(--hs-superficie-2);
+    border: 1px solid var(--hs-borda);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+.ticket-esquerda {
+    display: none;
+}
+
+.ticket-centro {
+    width: 100%;
+    min-width: 0;
+}
+
+.ticket-topo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ticket-status-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ticket-ultima-mensagem {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.ticket-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 0;
+    font-size: 13px;
+}
+
+.ticket-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .ticket-topo {
+        align-items: flex-start;
+    }
+
+    .ticket-status-acoes {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .ticket-acoes {
+        justify-content: flex-end;
+        width: 100%;
+    }
+}
+
+.ticket-status-acoes .status {
+    order: 2;
+}
+
+.ticket-status-acoes .btn-resolver {
+    order: 1;
+}
+
+.ticket-acoes {
+    margin-top: -70px;
+    gap: 10px;
+}
+
+.ticket-card {
+    padding-bottom: 30px;
+}
+
+.ticket-info {
+    gap: 26px;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.ticket-info i {
+    background: transparent;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    display: inline-block;
+    color: #60a5fa;
+    font-size: 16px;
+    margin-right: 5px;
+    border-radius: 0;
+    vertical-align: middle;
+}
+
+.card-chamados-alunos {
+    width: 100%;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.card-chamados-alunos .card-topo {
+    margin-bottom: 22px;
+}
+
+.card-chamados-alunos .card-topo h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--hs-titulo);
+}
+
+.lista-tickets-professor {
+    width: 100%;
+    min-width: 0;
+}
+
+.lista-tickets-professor .ticket-card {
+    margin-bottom: 16px;
+}
+
+.lista-tickets-professor .ticket-card:last-child {
+    margin-bottom: 0;
+}
+
+.card-chamados-alunos .ticket-card {
+    border-radius: 16px;
 }

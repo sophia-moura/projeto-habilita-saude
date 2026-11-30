@@ -39,17 +39,26 @@
         };
 
         return {
-          id: chamado.id,
-          idAluno: chamado.id_aluno,
-          nomeAluno: chamado.nomeAluno,
-          titulo: chamado.titulo,
-          curso: chamado.curso,
-          mensagem: chamado.mensagem,
-          status: statusMapeado[chamado.status] || "Aberto",
-          statusOriginal: chamado.status,
-          criadoEm: chamado.criadoEm,
-          totalMensagens: Number(chamado.totalMensagens) || 1,
-          mensagens: []
+            id: chamado.id,
+            idAluno: chamado.id_aluno,
+            nomeAluno: chamado.nomeAluno,
+            titulo: chamado.titulo,
+            curso: chamado.curso,
+            mensagem: chamado.mensagem,
+
+            ultimaMensagem: chamado.ultimaMensagem || chamado.mensagem,
+            ultimoRemetente: chamado.ultimoRemetente || "aluno",
+
+            ultimaMensagemProfessorId: chamado.ultimaMensagemProfessorId,
+            ultimaMensagemProfessor: chamado.ultimaMensagemProfessor,
+
+            status: statusMapeado[chamado.status] || "Aberto",
+            statusOriginal: chamado.status,
+
+            criadoEm: chamado.criadoEm,
+            totalMensagens: Number(chamado.totalMensagens) || 1,
+
+            mensagens: []
         };
       });
 
@@ -73,55 +82,132 @@
   const campoNovaMensagem = document.getElementById("novaMensagem");
   const btnEnviarMensagem = document.getElementById("btnEnviarMensagem");
 
-if (!listaTickets || !modalChat) return;
+  if (!listaTickets || !modalChat) return;
 
-  let ticketAtual = null;
+    let ticketAtual = null;
 
-  const mensagensDe = (ticket) => (Array.isArray(ticket?.mensagens) ? ticket.mensagens : []);
-
+    const mensagensDe = (ticket) => (Array.isArray(ticket?.mensagens) ? ticket.mensagens : []);
+    
   function renderizarTickets() {
     const filtro = filtroStatus?.value || "Todos";
+
     const ticketsFiltrados =
-      filtro === "Todos" ? tickets : tickets.filter((ticket) => ticket.status === filtro);
+        filtro === "Todos"
+            ? tickets
+            : tickets.filter(ticket => ticket.status === filtro);
 
     if (!ticketsFiltrados.length) {
-      listaTickets.innerHTML = `
-        <div class="ticket-card">
-          <h3>Nenhum ticket encontrado.</h3>
-        </div>`;
-      return;
+        listaTickets.innerHTML = `
+            <div class="ticket-card">
+                <h3>Nenhum chamado encontrado.</h3>
+            </div>`;
+        return;
     }
 
-    listaTickets.innerHTML = ticketsFiltrados
-      .map((ticket) => {
+    listaTickets.innerHTML = ticketsFiltrados.map(ticket => {
+
         const status = String(ticket.status || "Aberto");
+
         const classeStatus =
-          status === "Aberto" ? "aberto" : status === "Andamento" ? "andamento" : "resolvido";
+            status === "Aberto"
+                ? "aberto"
+                : status === "Andamento"
+                    ? "andamento"
+                    : "resolvido";
+
+        const resolvido = status === "Resolvido";
+
+        const remetente =
+            ticket.ultimoRemetente === "professor"
+                ? "Professor"
+                : "Aluno";
+
+        const podeEditar =
+            !resolvido && ticket.ultimaMensagemProfessorId;
+
         return `
-      <div class="ticket-card">
-        <div class="ticket-esquerda">
-          <i class="fa-solid fa-ticket ticket-icon"></i>
-        </div>
-        <div class="ticket-centro">
-          <div class="ticket-topo">
-            <div>
-              <h3>${esc(ticket.titulo || "Ticket")}</h3>
-              <span class="status ${classeStatus}">${esc(status)}</span>
+            <div class="ticket-card">
+
+                <div class="ticket-esquerda">
+                    <i class="fa-solid fa-ticket ticket-icon"></i>
+                </div>
+
+                <div class="ticket-centro">
+
+                  <div class="ticket-topo">
+                    <h3>${esc(ticket.titulo || "Chamado")}</h3>
+
+                    <div class="ticket-status-acoes">
+                      <span class="status ${classeStatus}">
+                          ${esc(status)}
+                      </span>
+
+                      ${!resolvido ? `
+                          <button class="btn-resolver"
+                              onclick="marcarComoResolvido('${ticket.id}')">
+                              <i class="fas fa-check"></i>
+                              Marcar como resolvido
+                          </button>
+                      ` : ''}
+                    </div>
+                </div>
+
+                    <div class="ticket-ultima-mensagem">
+                        <strong>Última mensagem — ${remetente}:</strong>
+                        <p>${esc(ticket.ultimaMensagem || "Nenhuma mensagem.")}</p>
+                    </div>
+          
+                    <div class="ticket-info">
+                        <span>
+                            <i class="fa-solid fa-book"></i>
+                            ${esc(ticket.curso || "Não relacionado a um curso")}
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-comments"></i>
+                            ${ticket.totalMensagens} mensagens
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            ${esc(formatarData(ticket.criadoEm))}
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="ticket-acoes">
+
+                    <button
+                        class="btn-abrir"
+                        type="button"
+                        data-abrir="${esc(ticket.id)}">
+                        Abrir
+                    </button>
+
+                    <button
+                        class="btn-editar"
+                        type="button"
+                        data-editar="${esc(ticket.id)}"
+                        ${!podeEditar ? "disabled" : ""}
+                        title="${podeEditar ? "Editar sua última mensagem" : "Você ainda não enviou uma mensagem"}"
+                        aria-label="Editar mensagem">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+
+                    <button
+                        class="btn-excluir"
+                        type="button"
+                        data-excluir="${esc(ticket.id)}"
+                        aria-label="Excluir chamado">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
             </div>
-          </div>
-          <div class="ticket-info">
-            <span>Prioridade: ${esc(ticket.prioridade || "—")}</span>
-            <span>${ticket.totalMensagens ?? mensagensDe(ticket).length} mensagens</span>
-            <span>${esc(formatarData(ticket.criadoEm))}</span>
-          </div>
-        </div>
-        <button class="btn-abrir" type="button" data-abrir="${esc(ticket.id)}">Abrir</button>
-        <button class="btn-excluir" type="button" data-excluir="${esc(ticket.id)}" aria-label="Excluir ticket">
-          <i class="fa-solid fa-trash"></i>
-        </button>
-      </div>`;
-      })
-      .join("");
+        `;
+    }).join("");
   }
 
   function atualizarMetricas() {
@@ -181,17 +267,193 @@ if (!listaTickets || !modalChat) return;
     }
   }
 
-    function renderizarMensagens() {
+  async function editarUltimaMensagem(id) {
+    const ticket = tickets.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!ticket || !ticket.ultimaMensagemProfessorId) return;
+
+    if (ticket.status === "Resolvido") {
+        alert("Este chamado já foi resolvido.");
+        return;
+    }
+
+    const novaMensagem = prompt(
+        "Edite sua última mensagem:",
+        ticket.ultimaMensagemProfessor
+    );
+
+    if (novaMensagem === null) return;
+
+    if (!novaMensagem.trim()) {
+        alert("A mensagem não pode ficar vazia.");
+        return;
+    }
+
+    try {
+        await API.request(
+            `/professor/suporte/${ticket.id}/mensagens/${ticket.ultimaMensagemProfessorId}`,
+            {
+                method: "PATCH",
+                body: JSON.stringify({
+                    mensagem: novaMensagem.trim().slice(0, 2000)
+                })
+            }
+        );
+
+        await carregarTickets();
+
+        if (ticketAtual && String(ticketAtual.id) === String(id)) {
+            await abrirTicket(id);
+        }
+
+        alert("Mensagem editada com sucesso!");
+
+    } catch (erro) {
+        console.error("Erro ao editar mensagem:", erro);
+        alert(erro.message);
+    }
+  }
+
+  async function marcarComoResolvido(id) {
+    const ticket = tickets.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!ticket || ticket.status === "Resolvido") return;
+
+    const confirmar = confirm(
+        "Deseja marcar este chamado como resolvido?\n\nDepois disso, nem você nem o aluno poderão enviar novas mensagens."
+    );
+
+    if (!confirmar) return;
+
+    try {
+        await API.request(
+            `/professor/suporte/${id}/resolver`,
+            {
+                method: "PATCH",
+                body: JSON.stringify({})
+            }
+        );
+
+        ticket.status = "Resolvido";
+        ticket.statusOriginal = "resolvido";
+
+        if (ticketAtual && String(ticketAtual.id) === String(id)) {
+            const campo = campoNovaMensagem;
+            if (campo) {
+                campo.disabled = true;
+                campo.placeholder = "Este chamado foi resolvido.";
+            }
+
+            if (btnEnviarMensagem) {
+                btnEnviarMensagem.disabled = true;
+            }
+        }
+
+        renderizarTickets();
+        atualizarMetricas();
+
+        alert("Chamado marcado como resolvido!");
+
+    } catch (erro) {
+        console.error("Erro ao resolver chamado:", erro);
+        alert(erro.message);
+    }
+  }
+
+  function renderizarMensagens() {
     if (!ticketAtual || !mensagensTicket) return;
 
+    const resolvido = ticketAtual.status === "Resolvido";
+
     mensagensTicket.innerHTML = mensagensDe(ticketAtual)
-      .map((msg) => `
-        <div class="mensagem ${msg.autor === "suporte" ? "suporte" : "usuario"}">
-          ${esc(msg.texto || "")}
-        </div>
-      `)
-      .join("");
+        .map((msg) => `
+            <div class="mensagem ${msg.autor === "suporte" ? "suporte" : "usuario"}">
+
+                <div class="mensagem-cabecalho">
+                    <strong>${esc(msg.nomeAutor || (msg.autor === "suporte" ? "Professor" : "Aluno"))}</strong>
+
+                    <span>${esc(formatarData(msg.data))}</span>
+                </div>
+
+                <div class="mensagem-texto">
+                    ${esc(msg.texto || "")}
+                </div>
+
+                ${msg.autor === "suporte" && msg.id && !resolvido ? `
+                    <div class="mensagem-acoes">
+                        <button
+                            type="button"
+                            data-editar-mensagem="${esc(msg.id)}"
+                            title="Editar mensagem">
+                            <i class="fa-solid fa-pen"></i>
+                            Editar
+                        </button>
+                    </div>
+                ` : ""}
+
+            </div>
+        `)
+        .join("");
+
+    mensagensTicket.scrollTop = mensagensTicket.scrollHeight;
   }
+
+  async function editarMensagem(id) {
+    if (!ticketAtual || ticketAtual.status === "Resolvido") return;
+
+    const mensagem = mensagensDe(ticketAtual).find(
+        msg => String(msg.id) === String(id)
+    );
+
+    if (!mensagem || mensagem.autor !== "suporte") return;
+
+    const novoTexto = prompt(
+        "Edite sua mensagem:",
+        mensagem.texto
+    );
+
+    if (novoTexto === null) return;
+
+    if (!novoTexto.trim()) {
+        alert("A mensagem não pode ficar vazia.");
+        return;
+    }
+
+    const idTicket = ticketAtual.id;
+
+    try {
+        await API.request(
+            `/professor/suporte/${idTicket}/mensagens/${id}`,
+            {
+                method: "PATCH",
+                body: JSON.stringify({
+                    mensagem: novoTexto.trim().slice(0, 2000)
+                })
+            }
+        );
+
+        await carregarTickets();
+        await abrirTicket(idTicket);
+
+        alert("Mensagem editada com sucesso!");
+
+    } catch (erro) {
+        console.error("Erro ao editar mensagem:", erro);
+        alert(erro.message);
+    }
+  }
+
+  mensagensTicket?.addEventListener("click", (e) => {
+    const botao = e.target.closest("[data-editar-mensagem]");
+
+    if (!botao) return;
+
+    editarMensagem(botao.dataset.editarMensagem);
+  });
 
   async function abrirTicket(id) {
     ticketAtual = tickets.find(
@@ -204,6 +466,20 @@ if (!listaTickets || !modalChat) return;
     }
 
     const chamadoSelecionado = ticketAtual;
+
+    const chamadoResolvido =
+    chamadoSelecionado.status === "Resolvido";
+
+    if (campoNovaMensagem) {
+        campoNovaMensagem.disabled = chamadoResolvido;
+        campoNovaMensagem.placeholder = chamadoResolvido
+            ? "Este chamado foi resolvido."
+            : "Digite sua mensagem";
+    }
+
+    if (btnEnviarMensagem) {
+        btnEnviarMensagem.disabled = chamadoResolvido;
+    }
 
     mensagensTicket.innerHTML = "<p>Carregando conversa...</p>";
 
@@ -220,7 +496,11 @@ if (!listaTickets || !modalChat) return;
       );
 
       chamadoSelecionado.mensagens = (dados.mensagens || []).map((msg) => ({
+        id: msg.id ?? msg.id_mensagem ?? msg.mensagem_id,
         autor: msg.remetente === "professor" ? "suporte" : "usuario",
+        nomeAutor: msg.remetente === "professor"
+            ? "Professor"
+            : (chamadoSelecionado.nomeAluno || "Aluno"),
         texto: msg.mensagem,
         data: msg.data
       }));
@@ -237,14 +517,36 @@ if (!listaTickets || !modalChat) return;
     }
   }
 
+  
   listaTickets.addEventListener("click", (e) => {
-    const abrir = e.target.closest("[data-abrir]");
-    if (abrir) {
-      abrirTicket(abrir.dataset.abrir);
-      return;
+
+    const resolver = e.target.closest("[data-resolver]");
+
+    if (resolver) {
+        marcarComoResolvido(resolver.dataset.resolver);
+        return;
     }
+
+    const abrir = e.target.closest("[data-abrir]");
+
+    if (abrir) {
+        abrirTicket(abrir.dataset.abrir);
+        return;
+    }
+
+    const editar = e.target.closest("[data-editar]");
+
+    if (editar) {
+        editarUltimaMensagem(editar.dataset.editar);
+        return;
+    }
+
     const excluir = e.target.closest("[data-excluir]");
-    if (excluir) excluirTicket(excluir.dataset.excluir);
+
+    if (excluir) {
+        excluirTicket(excluir.dataset.excluir);
+    }
+
   });
 
   btnEnviarMensagem?.addEventListener("click", async () => {

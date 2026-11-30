@@ -190,6 +190,7 @@ const rotulosStatusChamado = {
   encerrado: { texto: "Encerrado", classe: "chamado-encerrado" },
 };
 
+
 async function renderizarChamados() {
   listaChamados.innerHTML = "<p>Carregando chamados...</p>";
 
@@ -204,7 +205,7 @@ async function renderizarChamados() {
 
     listaChamados.innerHTML = "";
 
-    if (chamados.length === 0) {
+    if (!chamados.length) {
       listaChamados.innerHTML = `
         <div class="lista-vazia">
           <i class="fa-regular fa-comments"></i>
@@ -216,32 +217,140 @@ async function renderizarChamados() {
 
     chamados.forEach((chamado) => {
       const status = {
-        aberto: { texto: "Aberto", classe: "chamado-aberto" },
-        em_atendimento: { texto: "Em atendimento", classe: "chamado-respondido" },
-        resolvido: { texto: "Resolvido", classe: "chamado-encerrado" }
+        aberto: {
+          texto: "Aberto",
+          classe: "chamado-aberto"
+        },
+        lido: {
+          texto: "Lido",
+          classe: "chamado-respondido"
+        },
+        em_atendimento: {
+          texto: "Em andamento",
+          classe: "chamado-respondido"
+        },
+        resolvido: {
+          texto: "Resolvido",
+          classe: "chamado-encerrado"
+        }
       }[chamado.status] || {
         texto: chamado.status,
         classe: "chamado-aberto"
       };
 
+      const resolvido = chamado.status === "resolvido";
+
+      const remetente =
+        chamado.ultimoRemetente === "professor"
+          ? "Professor"
+          : "Você";
+
+      const ultimaMensagem =
+        chamado.ultimaMensagem || chamado.mensagem || "";
+
+      const mensagemAluno =
+        chamado.ultimaMensagemAluno || chamado.mensagem || "";
+
+      const totalMensagens =
+        Number(chamado.totalMensagens) || 1;
+
       listaChamados.innerHTML += `
-        <div class="chamado-item">
+        <div class="chamado-item" data-id="${Number(chamado.id)}">
+
           <div class="chamado-topo">
             <div>
               <strong>${esc(chamado.assunto || "Chamado")}</strong>
-              <span class="protocolo">#${esc(chamado.id)}</span>
+              <span class="protocolo">#${Number(chamado.id)}</span>
             </div>
 
-            <span class="status-chamado ${status.classe}">
-              ${esc(status.texto)}
+            <div class="chamado-status-acoes">
+              ${
+                !resolvido
+                  ? `
+                    <button
+                      type="button"
+                      class="btn-resolver-chamado"
+                      data-acao="resolver"
+                      data-id="${Number(chamado.id)}"
+                    >
+                      <i class="fa-solid fa-check"></i>
+                      Marcar como resolvido
+                    </button>
+                  `
+                  : ""
+              }
+
+              <span class="status-chamado ${status.classe}">
+                ${esc(status.texto)}
+              </span>
+            </div>
+          </div>
+
+          <div class="chamado-ultima-mensagem">
+            <strong>Última mensagem — ${remetente}:</strong>
+            <p>${esc(ultimaMensagem)}</p>
+          </div>
+
+          <div class="chamado-rodape">
+            <span>
+              <i class="fa-solid fa-book"></i>
+              ${esc(chamado.curso || "Não relacionado a um curso")}
+            </span>
+
+            <span>
+              <i class="fa-regular fa-comments"></i>
+              ${totalMensagens} mensagens
+            </span>
+
+            <span>
+              <i class="fa-regular fa-clock"></i>
+              ${esc(chamado.data || "—")}
             </span>
           </div>
 
-          <p class="chamado-mensagem">${esc(chamado.mensagem || "")}</p>
+          <div class="chamado-acoes">
 
-          <div class="chamado-rodape">
-            <span><i class="fa-solid fa-book"></i> ${esc(chamado.curso || "—")}</span>
-            <span><i class="fa-regular fa-clock"></i> ${esc(chamado.data || "—")}</span>
+            <button
+              type="button"
+              class="btn-abrir-chamado"
+              data-acao="abrir"
+              data-id="${Number(chamado.id)}"
+              aria-label="Abrir chamado"
+              title="Abrir chamado"
+            >
+              Abrir
+            </button>
+
+            ${
+              !resolvido
+                ? `
+                  <button
+                    type="button"
+                    class="btn-editar-chamado btn-acao-icone"
+                    data-acao="editar"
+                    data-id="${Number(chamado.id)}"
+                    data-mensagem="${esc(mensagemAluno)}"
+                    data-mensagem-id="${Number(chamado.ultimaMensagemAlunoId) || ""}"
+                    aria-label="Editar mensagem"
+                    title="Editar mensagem"
+                  >
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                `
+                : ""
+            }
+
+            <button
+              type="button"
+              class="btn-excluir-chamado"
+              data-acao="excluir"
+              data-id="${Number(chamado.id)}"
+              aria-label="Excluir chamado"
+              title="Excluir chamado"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
+
           </div>
         </div>
       `;
@@ -255,6 +364,117 @@ async function renderizarChamados() {
     `;
   }
 }
+
+// AÇÕES DOS CHAMADOS DO ALUNO
+listaChamados.addEventListener("click", async (evento) => {
+  const botao = evento.target.closest("button[data-acao]");
+
+  if (!botao) return;
+
+  const id = Number(botao.dataset.id);
+  const acao = botao.dataset.acao;
+
+  if (!id) return;
+
+  if (acao === "resolver") {
+    if (!confirm("Deseja realmente marcar este chamado como resolvido? Você e o professor não poderão enviar novas mensagens.")) {
+      return;
+    }
+
+    try {
+      const resposta = await fetch(
+        `/api/aluno/suporte/${id}/resolver`,
+        { method: "PATCH" }
+      );
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.erro || "Não foi possível resolver o chamado.");
+      }
+
+      alert(dados.mensagem);
+      await renderizarChamados();
+
+    } catch (erro) {
+      alert(erro.message);
+    }
+  }
+
+  if (acao === "editar") {
+    const mensagemAtual = botao.dataset.mensagem || "";
+    const idMensagem = botao.dataset.mensagemId;
+
+    const novaMensagem = prompt(
+      "Edite sua mensagem:",
+      mensagemAtual
+    );
+
+    if (novaMensagem === null) return;
+
+    if (!novaMensagem.trim()) {
+      alert("A mensagem não pode ficar vazia.");
+      return;
+    }
+
+    try {
+      const url = idMensagem
+        ? `/api/aluno/suporte/${id}/mensagens/${idMensagem}`
+        : `/api/aluno/suporte/${id}/mensagem-inicial`;
+
+      const resposta = await fetch(url, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          mensagem: novaMensagem.trim()
+        })
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.erro || "Não foi possível editar a mensagem.");
+      }
+
+      alert(dados.mensagem);
+      await renderizarChamados();
+
+    } catch (erro) {
+      alert(erro.message);
+    }
+  }
+
+  if (acao === "excluir") {
+    if (!confirm("Tem certeza que deseja excluir este chamado? Todas as mensagens serão excluídas também.")) {
+      return;
+    }
+
+    try {
+      const resposta = await fetch(
+        `/api/aluno/suporte/${id}`,
+        { method: "DELETE" }
+      );
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.erro || "Não foi possível excluir o chamado.");
+      }
+
+      alert(dados.mensagem);
+      await renderizarChamados();
+
+    } catch (erro) {
+      alert(erro.message);
+    }
+  }
+
+  if (acao === "abrir") {
+    abrirConversaAluno(id);
+  }
+});
 
 renderizarFaq();
 preencherCursos();

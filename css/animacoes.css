@@ -69,3 +69,31 @@ button:not(#fechar):not(.menu-mobile):active,.btn-primary:active,.btn-outline:ac
 #confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.card-chamados-alunos,
+.card-chamados-alunos .ticket-card,
+.card-chamados-alunos .ticket-card.rv,
+.card-chamados-alunos .ticket-card.rv.in {
+    animation: none;
+    opacity: 1;
+}
+
+.card-chamados-alunos,
+.card-chamados-alunos .ticket-card,
+.card-chamados-alunos .ticket-card:hover {
+    box-shadow: none;
+}
+
+.card-chamados-alunos {
+    transition: transform 0.2s ease;
+}
+
+.card-chamados-alunos:hover {
+    transform: translateY(-4px);
+}
+
+.card-chamados-alunos .ticket-card,
+.card-chamados-alunos .ticket-card:hover {
+    transform: none;
+    transition: none;
+}

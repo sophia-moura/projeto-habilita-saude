@@ -147,6 +147,43 @@
     return incorporar(url) ? "Vídeo online" : new URL(url).hostname.replace(/^www\./, "");
   }
 
+  // Exibe as estrelas de avaliação do curso.
+  function renderizarAvaliacaoCurso() {
+    const painel = $("avaliacaoCurso");
+
+    const cursoConcluido =
+        itens.length > 0 && feitas.size === itens.length;
+
+    painel.hidden = !cursoConcluido;
+
+    if (!cursoConcluido) return;
+
+    const notaAtual = Number(meu.avaliacaoAluno) || 0;
+
+    $("avaliacaoCursoEstrelas").innerHTML =
+        Array.from({ length: 5 }, (_, i) => {
+            const valor = i + 1;
+            const ativa = valor <= notaAtual;
+
+            return `
+                <button
+                    type="button"
+                    class="btn-estrela-avaliacao ${ativa ? "ativa" : ""}"
+                    data-nota="${valor}"
+                    aria-label="${valor} estrela(s)"
+                    aria-pressed="${ativa}"
+                    title="${valor} de 5 estrelas"
+                >
+                    <i class="fa-${ativa ? "solid" : "regular"} fa-star"></i>
+                </button>
+            `;
+        }).join("");
+
+    $("avaliacaoCursoStatus").textContent = notaAtual
+        ? `Sua avaliação: ${notaAtual} de 5 estrelas. Clique para alterar.`
+        : "Selecione de 1 a 5 estrelas para avaliar o curso.";
+  }
+
   /* ---------- Progresso e lista ---------- */
   function progresso() {
     const p = Math.round((feitas.size / itens.length) * 100);
@@ -182,6 +219,8 @@
           ? "Sua certificação profissional está disponível."
           : "Seu certificado já está disponível.";
     }
+
+    renderizarAvaliacaoCurso();
 
     return p;
   }
@@ -608,6 +647,47 @@
     }
 
   /* ---------- Eventos ---------- */
+  // Salvar avaliação do curso.
+  $("avaliacaoCursoEstrelas").addEventListener("click", async (e) => {
+
+      const botao = e.target.closest("button[data-nota]");
+
+      if (!botao) return;
+
+      const nota = Number(botao.dataset.nota);
+
+      const botoes = $("avaliacaoCursoEstrelas")
+          .querySelectorAll("button");
+
+      botoes.forEach((b) => b.disabled = true);
+
+      $("avaliacaoCursoStatus").textContent = "Salvando avaliação...";
+
+      try {
+
+          const resposta = await API.put(
+              `/aluno/cursos/${id}/avaliacao`,
+              { nota }
+          );
+
+          meu.avaliacaoAluno = Number(resposta.nota);
+
+          renderizarAvaliacaoCurso();
+
+          $("avaliacaoCursoStatus").textContent =
+              "Sua avaliação foi salva com sucesso!";
+
+      } catch (erro) {
+
+          botoes.forEach((b) => b.disabled = false);
+
+          $("avaliacaoCursoStatus").textContent =
+              "Não foi possível salvar sua avaliação.";
+
+          alert(erro.message);
+      }
+  });
+  
   $("listaAulas").addEventListener("click", (e) => {
     const el = e.target.closest(".item-aula");
     if (el) abrir(Number(el.dataset.i));

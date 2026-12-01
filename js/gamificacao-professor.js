@@ -16,6 +16,9 @@
       const conclusoes = Number(dados.conclusoes) || 0;
       const conteudos = Number(dados.conteudos) || 0;
       const media = Number(dados.mediaAvaliacoes) || 0;
+      const estrelasMedia =
+        "★".repeat(Math.round(media)) +
+        "☆".repeat(5 - Math.round(media));
       const cursosExpert = Number(dados.cursosExpert) || 0;
 
       const totalCursos = Number(dados.totalCursos) || 0;
@@ -154,8 +157,15 @@
             </div>
 
             <div>
-              <span>Média de avaliações</span>
-              <span>${media.toFixed(1)} ⭐</span>
+                <span>Média de avaliações</span>
+
+                <span>
+                    ${media.toFixed(1)} / 5
+
+                    <strong style="color:#f5b301; letter-spacing:1px">
+                        ${estrelasMedia}
+                    </strong>
+                </span>
             </div>
 
             <small style="display:block;margin-top:10px;color:var(--hs-legenda,#5b6b80)">

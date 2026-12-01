@@ -28,6 +28,7 @@ router.get("/professor/cursos", exigirProfessor, async (req, res) => {
                 c.data_criacao,
                 COALESCE(v.vendas, 0) AS vendas,
                 COALESCE(av.avaliacao, 0) AS avaliacao,
+                COALESCE(av.totalAvaliacoes, 0) AS totalAvaliacoes,
                 COALESCE(mat.alunos, 0) AS alunos
             FROM curso c
             LEFT JOIN (
@@ -43,7 +44,8 @@ router.get("/professor/cursos", exigirProfessor, async (req, res) => {
             LEFT JOIN (
                 SELECT
                     m.id_curso,
-                    AVG(a.nota) AS avaliacao
+                    AVG(a.nota) AS avaliacao,
+                    COUNT(a.id_avaliacao) AS totalAvaliacoes
                 FROM avaliacao a
                 INNER JOIN matricula m
                     ON m.id_matricula = a.id_matricula

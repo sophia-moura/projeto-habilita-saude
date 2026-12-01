@@ -146,34 +146,60 @@
     if (!tabela) return;
 
     const cursosComAvaliacao = cursos.filter(
-      (curso) => numero(curso.avaliacao) > 0
+        curso => numero(curso.avaliacao) > 0
     );
 
     if (!cursosComAvaliacao.length) {
-      tabela.innerHTML = `
-        <tr>
-          <td colspan="3">Nenhum curso avaliado ainda</td>
-        </tr>
-      `;
-      return;
+        tabela.innerHTML = `
+            <tr>
+                <td colspan="3">Nenhum curso avaliado ainda</td>
+            </tr>
+        `;
+        return;
     }
 
     const ranking = cursosComAvaliacao
-      .slice()
-      .sort((a, b) => numero(b.avaliacao) - numero(a.avaliacao))
-      .slice(0, 3);
+        .slice()
+        .sort((a, b) => numero(b.avaliacao) - numero(a.avaliacao))
+        .slice(0, 3);
 
-    tabela.innerHTML = ranking
-      .map(
-        (curso, index) => `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${esc(curso.nome || curso.nome_curso || "Curso")}</td>
-            <td>⭐ ${numero(curso.avaliacao).toFixed(1)}</td>
-          </tr>
-        `
-      )
-      .join("");
+    tabela.innerHTML = ranking.map((curso, index) => {
+
+        const nota = numero(curso.avaliacao);
+        const preenchidas = Math.round(nota);
+        const total = numero(curso.totalAvaliacoes);
+
+        const estrelas =
+            "★".repeat(preenchidas) +
+            "☆".repeat(5 - preenchidas);
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+
+                <td>
+                    ${esc(curso.nome || curso.nome_curso || "Curso")}
+                </td>
+
+                <td>
+                    <div class="avaliacao-ranking">
+
+                        <div class="avaliacao-ranking-estrelas">
+                            ${estrelas}
+                        </div>
+
+                        <div class="avaliacao-ranking-detalhes">
+                            <strong>${nota.toFixed(1)}</strong>
+                            <small>
+                                (${total} ${total === 1 ? "avaliação" : "avaliações"})
+                            </small>
+                        </div>
+
+                    </div>
+                </td>
+            </tr>
+          `;
+    }).join("");
   }
 
   function renderizarUsuariosDashboard() {

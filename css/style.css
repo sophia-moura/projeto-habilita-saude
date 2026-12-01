@@ -4250,3 +4250,69 @@ body {
         font-size: 11px;
     }
 }
+
+.tabela-ranking-avaliacoes {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tabela-ranking-avaliacoes th,
+.tabela-ranking-avaliacoes td {
+    box-sizing: border-box;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.tabela-ranking-avaliacoes th:nth-child(1),
+.tabela-ranking-avaliacoes td:nth-child(1) {
+    width: 22%;
+    text-align: left;
+}
+
+.tabela-ranking-avaliacoes th:nth-child(2),
+.tabela-ranking-avaliacoes td:nth-child(2) {
+    width: 42%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.tabela-ranking-avaliacoes th:nth-child(3),
+.tabela-ranking-avaliacoes td:nth-child(3) {
+    width: 36%;
+    text-align: center;
+}
+
+.avaliacao-ranking {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.avaliacao-ranking-estrelas {
+    color: #f5b301;
+    font-size: 21px;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.avaliacao-ranking-detalhes {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.avaliacao-ranking-detalhes strong {
+    font-size: 17px;
+    color: var(--hs-titulo, inherit);
+}
+
+.avaliacao-ranking-detalhes small {
+    font-size: 13px;
+    color: var(--hs-legenda, #94a3b8);
+}

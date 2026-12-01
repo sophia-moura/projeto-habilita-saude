@@ -347,3 +347,71 @@
     align-items: flex-start;
   }
 }
+
+.aula-coluna-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.avaliacao-curso {
+    padding: 18px;
+    background: var(--hs-card, #fff);
+    border: 1px solid var(--hs-borda, #e2e8f0);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.avaliacao-curso[hidden] {
+    display: none;
+}
+
+.avaliacao-curso h3 {
+    margin-bottom: 8px;
+    color: var(--hs-titulo);
+    font-size: 16px;
+}
+
+.avaliacao-curso p {
+    margin-bottom: 12px;
+    color: var(--hs-legenda);
+    font-size: 13px;
+}
+
+.avaliacao-estrelas {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-estrela-avaliacao {
+    padding: 3px;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.btn-estrela-avaliacao.ativa {
+    color: #f5b301;
+}
+
+.btn-estrela-avaliacao:hover:not(:disabled) {
+    color: #f5b301;
+    transform: scale(1.15);
+}
+
+.btn-estrela-avaliacao:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+#avaliacaoCursoStatus {
+    display: block;
+    margin-top: 10px;
+    color: var(--hs-legenda);
+    font-size: 12px;
+}

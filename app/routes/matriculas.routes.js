@@ -22,6 +22,7 @@ router.get(
 
             const [matriculas] = await banco.execute(`
                 SELECT
+                    av.nota AS avaliacaoAluno,
                     m.id_matricula AS idMatricula,
                     m.id_curso AS id,
                     c.nome_curso AS nome,
@@ -45,6 +46,8 @@ router.get(
                 FROM matricula m
                 INNER JOIN curso c ON c.id_curso = m.id_curso
                 INNER JOIN professor p ON p.id_professor = c.id_professor
+                LEFT JOIN avaliacao av
+                    ON av.id_matricula = m.id_matricula
                 LEFT JOIN certificado cert
                     ON cert.id_certificado = (
                         SELECT c2.id_certificado
@@ -91,6 +94,89 @@ router.get(
 
             return res.status(500).json({
                 erro: "Não foi possível carregar suas matrículas."
+            });
+        }
+    }
+);
+
+// Registrar ou atualizar avaliação de um curso
+router.put(
+    "/aluno/cursos/:id/avaliacao",
+    exigirLogin,
+    exigirAluno,
+    async (req, res) => {
+        try {
+            const idAluno = req.session.usuario.id;
+            const idCurso = Number(req.params.id);
+            const nota = Number(req.body.nota);
+
+            if (
+                !Number.isInteger(idCurso) ||
+                idCurso <= 0 ||
+                !Number.isInteger(nota) ||
+                nota < 1 ||
+                nota > 5
+            ) {
+                return res.status(400).json({
+                    erro: "Avaliação inválida. Selecione de 1 a 5 estrelas."
+                });
+            }
+
+            // Verifica se o aluno está matriculado e concluiu o curso.
+            const [matriculas] = await banco.execute(`
+                SELECT
+                    id_matricula,
+                    progresso,
+                    situacao
+                FROM matricula
+                WHERE id_aluno = ?
+                  AND id_curso = ?
+                LIMIT 1
+            `, [idAluno, idCurso]);
+
+            if (!matriculas.length) {
+                return res.status(404).json({
+                    erro: "Matrícula não encontrada."
+                });
+            }
+
+            const matricula = matriculas[0];
+
+            if (
+                matricula.situacao !== "aprovado" &&
+                Number(matricula.progresso) < 100
+            ) {
+                return res.status(409).json({
+                    erro: "Você precisa concluir o curso antes de avaliá-lo."
+                });
+            }
+
+            // Salva a primeira avaliação ou atualiza a existente.
+            await banco.execute(`
+                INSERT INTO avaliacao (
+                    id_matricula,
+                    nota
+                )
+                VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE
+                    nota = VALUES(nota),
+                    data_avaliacao = CURRENT_TIMESTAMP
+            `, [
+                matricula.id_matricula,
+                nota
+            ]);
+
+            return res.json({
+                sucesso: true,
+                nota,
+                mensagem: "Avaliação registrada com sucesso."
+            });
+
+        } catch (erro) {
+            console.error("Erro ao registrar avaliação:", erro);
+
+            return res.status(500).json({
+                erro: "Não foi possível salvar sua avaliação."
             });
         }
     }

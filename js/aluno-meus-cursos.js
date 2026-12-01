@@ -21,6 +21,44 @@ const rotulosStatus = {
   "nao-iniciado": { texto: "Não iniciado", classe: "status-nao-iniciado" },
 };
 
+function montarEstrelasCurso(curso) {
+
+    if (curso.status !== "concluido") {
+        return "";
+    }
+
+    const notaAtual = Number(curso.avaliacaoAluno) || 0;
+
+    return `
+        <div
+            class="avaliacao-estrelas avaliacao-estrelas-card"
+            role="group"
+            aria-label="Avaliar curso"
+        >
+            ${Array.from({ length: 5 }, (_, i) => {
+
+                const valor = i + 1;
+                const ativa = valor <= notaAtual;
+
+                return `
+                    <button
+                        type="button"
+                        class="btn-estrela-avaliacao ${ativa ? "ativa" : ""}"
+                        data-id-curso="${curso.id}"
+                        data-nota="${valor}"
+                        aria-label="${valor} estrela(s)"
+                        aria-pressed="${ativa}"
+                        title="${valor} de 5 estrelas"
+                    >
+                        <i class="fa-${ativa ? "solid" : "regular"} fa-star"></i>
+                    </button>
+                `;
+
+            }).join("")}
+        </div>
+    `;
+}
+
 function atualizarContadores() {
   document.getElementById("contTodos").textContent = cursos.length;
 
@@ -130,7 +168,12 @@ function renderizarCursos() {
         <div class="curso-card-conteudo">
           <div class="curso-card-topo">
             <h3>${curso.nome}</h3>
-            <span class="status-curso ${status.classe}">${status.texto}</span>
+
+            <span class="status-curso ${status.classe}">
+                ${status.texto}
+            </span>
+
+            ${montarEstrelasCurso(curso)}
           </div>
 
           <p class="curso-professor">
@@ -227,6 +270,7 @@ async function carregarCursos() {
       professor: curso.professor || "Professor(a)",
       cargaHoraria: Number(curso.cargaHoraria) || 0,
       progresso: Number(curso.progresso) || 0,
+      avaliacaoAluno: Number(curso.avaliacaoAluno) || 0,
       dataMatricula: curso.dataMatricula || null,
       ultimoAcesso: curso.ultimoAcesso || null
     }));
@@ -247,6 +291,48 @@ async function carregarCursos() {
 }
 
 carregarCursos();
+
+// Registrar avaliação diretamente na página Meus cursos.
+listaCursos.addEventListener("click", async (e) => {
+
+    const botao = e.target.closest(".btn-estrela-avaliacao");
+
+    if (!botao) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const idCurso = Number(botao.dataset.idCurso);
+    const nota = Number(botao.dataset.nota);
+
+    const curso = cursos.find(c => c.id === idCurso);
+
+    if (!curso || curso.status !== "concluido") return;
+
+    const botoes = listaCursos.querySelectorAll(
+        `[data-id-curso="${idCurso}"]`
+    );
+
+    botoes.forEach(b => b.disabled = true);
+
+    try {
+
+        const resposta = await API.put(
+            `/aluno/cursos/${idCurso}/avaliacao`,
+            { nota }
+        );
+
+        curso.avaliacaoAluno = Number(resposta.nota);
+
+        renderizarCursos();
+
+    } catch (erro) {
+
+        botoes.forEach(b => b.disabled = false);
+
+        alert(erro.message);
+    }
+});
 
 listaCursos.addEventListener("click", (e) => {
   const btn = e.target.closest(".btn-curso");
